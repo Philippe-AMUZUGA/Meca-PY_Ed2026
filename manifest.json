@@ -202,7 +202,7 @@
       "versions": {
         "python": "3.12.0"
       },
-      "sha256": "781a8047e6b5cda54c6058c656093095ee548117ed4162bf400254c002c75012",
+      "sha256": "d4437952fe55c22766eda7084dbd69ac1208bb7fc51acb84a8324ef9c2babb56",
       "duree_s": 0.1,
       "statut": "admis"
     },
@@ -271,7 +271,7 @@
       "versions": {
         "python": "3.12.0"
       },
-      "sha256": "d2c2e1eb9dd7fe923dfe36e164f9436470b025b8a35e51f844d0efe6ed3eac73",
+      "sha256": "5f637b410c6f9db072dfee5aadee8e435d877f0b194fe910a1dee4e9a5fff87e",
       "duree_s": 0.2,
       "statut": "admis"
     },
@@ -365,7 +365,7 @@
       "resultats": {
         "cellules": 23,
         "lignes": 55,
-        "sha256": "22696ea982b880f4c23af9ef4fdbcfc73151a14506fccd02074f242f3bed3c63"
+        "sha256": "078abd8e3a01fdc44dcdbda066c8a5ee38cd24ced9cc5b87ef55423c7ad3a463"
       },
       "tolerance": {
         "relative": 1e-09,
@@ -376,8 +376,8 @@
         "numpy": "2.4.6",
         "python": "3.12.0"
       },
-      "sha256": "99c51ce46b818f505b07f23ce981717d41d96d37fbedb1b86c502048393ed894",
-      "duree_s": 2.6,
+      "sha256": "4153777c2b0c1ee3e267a551557040b35ae28cbb0c904d6545c297939ccd7d4b",
+      "duree_s": 2.7,
       "statut": "admis"
     },
     {
@@ -412,8 +412,8 @@
         "python": "3.12.0",
         "scikit-learn": "1.9.0"
       },
-      "sha256": "12fe22dc10cf15bddea994bf5e718abaec692fa28a6200fcc546b42158462258",
-      "duree_s": 1.8,
+      "sha256": "62f555f1deff52325185b8d8f8b33e81e38ce9eeac1b2dbacc63c3bafd67df0d",
+      "duree_s": 1.9,
       "statut": "admis"
     },
     {
@@ -501,8 +501,8 @@
         "pandas": "3.0.5",
         "python": "3.12.0"
       },
-      "sha256": "6ba8f2c6aa3037dbd737c8623ae488d3b1a8c0860080fede450d8ba7e0d0730b",
-      "duree_s": 2.5,
+      "sha256": "d1582bd21e39e691b49bb55080cb26576f9b3b70c074658dcc7d6c51fd755c5c",
+      "duree_s": 2.4,
       "statut": "admis"
     },
     {
@@ -584,8 +584,8 @@
       ],
       "resultats": {
         "cellules": 10,
-        "lignes": 25,
-        "sha256": "fd8860ad17ed6d659e9d9a50a6f238a5891e0af9c0c6b119c3dc8cf2ccd00c0f"
+        "lignes": 28,
+        "sha256": "670d8b2485e82c8d0ed364b9c238b8ded09b4f1e01a61674ced4dfc7ae51f8f5"
       },
       "tolerance": {
         "relative": 1e-09,
@@ -595,8 +595,8 @@
         "pandas": "3.0.5",
         "python": "3.12.0"
       },
-      "sha256": "4d9e3048e64cb9130b6b7fcc849ad51da09cbcc207a76eefed14bac9bec9a147",
-      "duree_s": 1.3,
+      "sha256": "265c0832d8c520d30ca00f9425b78de7465aced1cef5e32af86b7aedb895efa1",
+      "duree_s": 1.4,
       "statut": "admis"
     },
     {
@@ -675,8 +675,8 @@
         "python": "3.12.0",
         "sympy": "1.14.0"
       },
-      "sha256": "88a56548e5f01f6f77f069dd9472f97cd1187dcde7181e782fa2359a0887cdb3",
-      "duree_s": 1.3,
+      "sha256": "a2d4f3ea8c370093d09da8622ca9dd09ed410b8dbe9ed30b285b777c18880ccd",
+      "duree_s": 1.4,
       "statut": "admis"
     },
     {
@@ -711,7 +711,7 @@
         "python": "3.12.0",
         "scipy": "1.18.0"
       },
-      "sha256": "5966f2a66c7c2ad1f6c76d3b0fc2da032be5232098643bd5929afe44710ca702",
+      "sha256": "6f515d427f089697a87bba22af85630d9ab5451a91e08702de6b24183cb39424",
       "duree_s": 0.6,
       "statut": "admis"
     },
@@ -748,8 +748,8 @@
         "scipy": "1.18.0",
         "sympy": "1.14.0"
       },
-      "sha256": "42af98a8c95d4cf9cc3eca3330fcb44241f2053f5fc6b67f0ffb7771b77c232b",
-      "duree_s": 1.3,
+      "sha256": "70c3e2e49e8b638e98b49ea6e85d6fa8a3a899580623f66c00fa07872608212e",
+      "duree_s": 1.4,
       "statut": "admis"
     },
     {
@@ -783,8 +783,8 @@
         "python": "3.12.0",
         "scipy": "1.18.0"
       },
-      "sha256": "1303ff59d4d7549a342c134509e8cdfd45c94898ea8196d9673c79c960f3e28a",
-      "duree_s": 0.8,
+      "sha256": "434d57213e41892728c0b6bd43463f2b1e332c5e7dd0727c230bf60645716f17",
+      "duree_s": 0.9,
       "statut": "admis"
     },
     {
@@ -818,8 +818,8 @@
         "python": "3.12.0",
         "scipy": "1.18.0"
       },
-      "sha256": "a4fee9849bd8994caec5175be7521fdc8f6174f84b819909bcab55a17c344790",
-      "duree_s": 0.7,
+      "sha256": "012f86181f25de3f94f5bf4fb567e283ef0eb53fc1ce139ae5e3437548ba3b79",
+      "duree_s": 0.8,
       "statut": "admis"
     },
     {
@@ -851,8 +851,8 @@
       ],
       "resultats": {
         "cellules": 17,
-        "lignes": 29,
-        "sha256": "ebbb2527d1e3cfa7a8f163cf21488a2cff5a7ce0f2e7aecaaacc82debd2fdacd"
+        "lignes": 30,
+        "sha256": "c979ed18a3196cb0cb6cdb6c43f558a78c675d7a815d1b3d69e0e4085057d893"
       },
       "tolerance": {
         "relative": 1e-09,
@@ -864,8 +864,8 @@
         "python": "3.12.0",
         "scipy": "1.18.0"
       },
-      "sha256": "7bfb74735d422b2326c6094d8d42d1493dd4d17e759216d0f811a750783b03d9",
-      "duree_s": 2.3,
+      "sha256": "5834efbc206e2be6a6fae4e6e37cfefc63e3391b3c5cd7e846ca09fc644c2ad1",
+      "duree_s": 6.7,
       "statut": "admis"
     },
     {
@@ -889,7 +889,7 @@
       "resultats": {
         "cellules": 12,
         "lignes": 26,
-        "sha256": "162d88aaa74c4b1a45e30a783b65982c429ff15f6d4eec529f431c532db65345"
+        "sha256": "ff82a0b89c6a5981e2b0087cc3775e2d37b69b169acb3aae855884bd0b460717"
       },
       "tolerance": {
         "relative": 1e-09,
@@ -900,7 +900,7 @@
         "python": "3.12.0",
         "scipy": "1.18.0"
       },
-      "sha256": "99cd411a20fb2863e5bd5d93e26a2e2c727e3029309f6ca20bd0e42da3ec946a",
+      "sha256": "0ad5e1b80c00391008917750578cec1ae0c91e07df286716bf35aeafb9701f4e",
       "duree_s": 1.1,
       "statut": "admis"
     },
@@ -926,7 +926,7 @@
       "resultats": {
         "cellules": 6,
         "lignes": 16,
-        "sha256": "16bbc5c04f2b4b150c34334ba6b56bdd66ee4f07d59b250c2b7f9e2fe9388514"
+        "sha256": "82d4d750c8638ce777f7639e5bf7c39761e7069bb58963cdbfd785daa0e1415b"
       },
       "tolerance": {
         "relative": 1e-09,
@@ -938,8 +938,8 @@
         "scipy": "1.18.0",
         "sympy": "1.14.0"
       },
-      "sha256": "89469fbe19407437dcf9c000e59902df3683d12d8cd707ed1a68541c02592b5d",
-      "duree_s": 4.5,
+      "sha256": "b389fbfa97645b013ea30400314e6c2e7caedd27bedaecd3681f6d486740f2f3",
+      "duree_s": 4.4,
       "statut": "admis"
     },
     {
@@ -992,8 +992,8 @@
         "scipy": "1.18.0",
         "seaborn": "0.13.2"
       },
-      "sha256": "7a450f0b745b99fa999bb485fdc32e4d32520dc66f2794594487cf6f979d8c99",
-      "duree_s": 6.9,
+      "sha256": "641e2620e123c55e1766d54cc4cc49697f7504e1cdcb8d9c362a7ca83ee841b7",
+      "duree_s": 7.2,
       "statut": "admis"
     },
     {
@@ -1030,8 +1030,8 @@
       ],
       "resultats": {
         "cellules": 9,
-        "lignes": 71,
-        "sha256": "caae45cb5453cc66c7fa6200b318862463c752c469515b23b71e9d4244d58214"
+        "lignes": 72,
+        "sha256": "7389e86e3a52da5f162bf1e1c281fea87f3e0c41b5ff6951149ad3be368562a9"
       },
       "tolerance": {
         "relative": 1e-09,
@@ -1045,8 +1045,8 @@
         "scikit-learn": "1.9.0",
         "scipy": "1.18.0"
       },
-      "sha256": "599046bd45a7d93e2b0506dea76d415f191b4538cc25e32ad4bfa4d11e4b6c64",
-      "duree_s": 13.6,
+      "sha256": "c684bb5e3f5f83a6129e2a8caa87a969078b13d931d3e5b002be65a57ea719d7",
+      "duree_s": 16.8,
       "statut": "admis"
     },
     {
@@ -1124,8 +1124,8 @@
         "pandas": "3.0.5",
         "python": "3.12.0"
       },
-      "sha256": "b24a913f2d0a5b0df988050838398fbbd0b492491ba7cbef980c5968b7211af9",
-      "duree_s": 6.5,
+      "sha256": "6873703ac62f8da332b787c071dd88cbe7c6e3e30d898639c31eb676803ca6e0",
+      "duree_s": 6.6,
       "statut": "admis"
     },
     {
@@ -1198,7 +1198,7 @@
     {
       "id": "meca_donnees",
       "fichier": "outils/meca_donnees.py",
-      "sha256": "76166d8525ecf5a2c66124bde1fdf265ce3616341c357edf837c629612656f48",
+      "sha256": "a14fa6ae9749182ad4d738ba00c8a539da95957688a7886a154592dd6d6112bd",
       "licence": "MIT",
       "tests": "outils/tests/test_meca_donnees.py",
       "cas_verts": 7,
