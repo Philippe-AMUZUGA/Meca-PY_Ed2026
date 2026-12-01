@@ -424,12 +424,14 @@ def preprocessing_Xy(df_in):
     return X, y
 
 
-def preprocessing(df_in, ordre="auteur"):
+def preprocessing(df_in, ordre="sans_fuite"):
     """Rejoue d'un coup tout le prétraitement : rend X_train, X_test, y_train, y_test.
 
-    ordre="auteur" suit l'enchaînement de l'auteur : imputation, aberrants, X et y, découpage.
-    ordre="sans_fuite" découpe avant de chercher les aberrants, qui ne sont retirés que de l'apprentissage :
-    le test reste intact. Le jeu attendu est celui de preprocessing_imputation.
+    L'appel ordinaire (ordre="sans_fuite") découpe avant tout filtrage : les aberrants ne sont cherchés et retirés
+    que dans l'apprentissage, et le test garde les lignes et les valeurs du tirage brut.
+    ordre="auteur" rejoue l'enchaînement historique de l'auteur, imputation, aberrants, X et y, puis découpage :
+    le test y est choisi parmi des lignes déjà filtrées. Il ne sert que de contre-exemple, et se demande
+    explicitement. Le jeu attendu est celui de preprocessing_imputation.
 
     >>> rng = np.random.default_rng(2)
     >>> d = pd.DataFrame({"Unnamed: 0": range(50), "L": 400, "h": 200, "k": 20, "x0": 200, "y0": 100,
@@ -439,21 +441,21 @@ def preprocessing(df_in, ordre="auteur"):
     >>> X_train, X_test, y_train, y_test = preprocessing(d)
     >>> (len(X_train), len(X_test))
     (39, 10)
-    >>> X_train, X_test, y_train, y_test = preprocessing(d, ordre="sans_fuite")
+    >>> X_train, X_test, y_train, y_test = preprocessing(d, ordre="auteur")
     >>> (len(X_train), len(X_test))
     (39, 10)
     """
     from sklearn.model_selection import train_test_split
 
     df_in = preprocessing_imputation(df_in)
-    if ordre == "auteur":
-        df_in = preprocessing_outliers(df_in)
-        X, y = preprocessing_Xy(df_in)
-        X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=0)
-    elif ordre == "sans_fuite":
+    if ordre == "sans_fuite":                    # découper d'abord, filtrer l'apprentissage seul
         X, y = preprocessing_Xy(df_in)
         X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=0)
         X_train, y_train = preprocessing_Xy(preprocessing_outliers(pd.concat([X_train, y_train], axis=1)))
+    elif ordre == "auteur":                      # contre-exemple : le test est tiré de lignes déjà filtrées
+        df_in = preprocessing_outliers(df_in)
+        X, y = preprocessing_Xy(df_in)
+        X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=0)
     else:
         raise ValueError("ordre inconnu : " + str(ordre))
     return X_train, X_test, y_train, y_test
