@@ -146,6 +146,28 @@ class TestPretraitementAuteur(unittest.TestCase):
         self.assertEqual(len(X_train_s), 79)
         self.assertEqual(len(X_test_a), 20)
 
+    def test_appel_ordinaire_decoupe_avant_tout_filtrage(self):
+        # Une ligne du test rendue aberrante reste dans le test : l'ordre historique la retirerait avant de découper.
+        from sklearn.model_selection import train_test_split
+        X, y = meca.preprocessing_Xy(meca.preprocessing_imputation(self.plaque.copy()))
+        _, X_test_brut, _, _ = train_test_split(X, y, test_size=0.2, random_state=0)
+        aberrant = self.plaque.copy()
+        aberrant.loc[X_test_brut.index[:1], "Stress/MPa"] *= 10.0
+        X, y = meca.preprocessing_Xy(meca.preprocessing_imputation(aberrant))
+        _, X_test_brut, _, y_test_brut = train_test_split(X, y, test_size=0.2, random_state=0)
+        _, X_test, _, y_test = meca.preprocessing(aberrant)
+        pd.testing.assert_frame_equal(X_test, X_test_brut)          # index et valeurs du tirage brut
+        pd.testing.assert_series_equal(y_test, y_test_brut)
+
+    def test_modifier_le_test_laisse_l_apprentissage_filtre_identique(self):
+        X_train, X_test, y_train, y_test = meca.preprocessing(self.plaque.copy())
+        modifie = self.plaque.copy()
+        modifie.loc[X_test.index[:1], "Stress/MPa"] *= 10.0          # une ligne du test seulement
+        X_train_m, _, y_train_m, y_test_m = meca.preprocessing(modifie)
+        pd.testing.assert_frame_equal(X_train_m, X_train)
+        pd.testing.assert_series_equal(y_train_m, y_train)
+        self.assertFalse(y_test_m.equals(y_test))
+
     def test_kt_de_la_plaque_est_physique(self):
         out = meca.preprocessing_imputation(self.plaque.copy())
         self.assertTrue(out["Kt"].between(1.0, 10.0).all())

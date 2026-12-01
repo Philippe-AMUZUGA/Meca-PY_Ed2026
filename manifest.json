@@ -3,7 +3,7 @@
   "titre_affiche": "Méca-Py",
   "edition": "2026",
   "version": "0.1.0",
-  "reference_git": "main",
+  "reference_git": "v2026.1",
   "url_depot": "https://github.com/philippe-amuzuga/Meca-PY_Ed2026",
   "ouvrages": [
     {
@@ -43,8 +43,8 @@
       "cible": "Disp/mm (déplacement maximal, mm)",
       "type_probleme": "régression, substitut de calcul par éléments finis",
       "unites": "dimensions en mm, contrainte en MPa, déplacement en mm, durée de calcul en s",
-      "origine_publique": "jeu construit, cent calculs par éléments finis d'une plaque de 400 × 200 × 20 mm à trou centré, diamètre de 10 à 110 mm, traction de 1 000 N",
-      "licence_origine": "sans objet, jeu construit",
+      "origine_publique": "jeu simulé, cent calculs par éléments finis d'une plaque de 400 × 200 × 20 mm à trou centré, diamètre de 10 à 110 mm, traction de 1 000 N",
+      "licence_origine": "sans objet, jeu simulé",
       "transformation": "Aucune, sorties du solveur conservées telles quelles (dont une colonne de messages vide et six colonnes constantes)."
     },
     {
@@ -60,8 +60,8 @@
       "cible": "qualite_soudure (conforme, non-conforme)",
       "type_probleme": "classification binaire",
       "unites": "expérience en années, température en °C, intensité en A, épaisseur en mm, vitesse en mm/min",
-      "origine_publique": "jeu construit, simulation de 900 soudures d'une campagne d'essais par le script generateurs/generer_qualite_soudure.py (graine 42), sans jeu public d'origine",
-      "licence_origine": "sans objet, jeu construit",
+      "origine_publique": "jeu simulé, simulation de 900 soudures d'une campagne d'essais par le script generateurs/generer_qualite_soudure.py (graine 42), sans jeu public d'origine",
+      "licence_origine": "sans objet, jeu simulé",
       "transformation": "Aucune, simulation produite par le script du dépôt : la commande `python generateurs/generer_qualite_soudure.py verifier donnees` régénère le jeu, le compare au classeur et contrôle ses propriétés."
     },
     {
@@ -77,8 +77,8 @@
       "cible": "etat_sante_machine (RAS, Degradation_legere, Degradation_severe, Panne_imminente)",
       "type_probleme": "classification multiclasse, préparation des données (valeurs manquantes), régression de l’indice de santé",
       "unites": "ancienneté en années, complexité et efficacité sans dimension, nombre de capteurs entier, utilisation en proportion, température en °C, vibrations en mm/s, consommation en kWh/h, productivité en pièces/h, indice de santé de 0 à 100",
-      "origine_publique": "jeu construit, simulation de 20 000 machines de production par le script generateurs/generer_suivi_production_machines.py (graine 42), sans jeu public d’origine",
-      "licence_origine": "sans objet, jeu construit",
+      "origine_publique": "jeu simulé, simulation de 20 000 machines de production par le script generateurs/generer_suivi_production_machines.py (graine 42), sans jeu public d’origine",
+      "licence_origine": "sans objet, jeu simulé",
       "transformation": "Aucune, simulation produite par le script du dépôt : uniformes PCG64 de graine 42, quantiles SciPy, relations explicites d’usure, de rendement et de complexité, trois capteurs avec vides indépendants de probabilité 0,10. L’état recode l’indice de santé aux seuils 32, 42 et 64 (indice à exclure pour la classification), la classe de productivité recode la productivité aux seuils 70 et 100. La commande `python -X utf8 generateurs/generer_suivi_production_machines.py verifier donnees` régénère le jeu, le compare au classeur cellule par cellule et contrôle ses propriétés."
     },
     {
@@ -94,9 +94,9 @@
       "cible": "duree_vie_restante_RUL_h (h) en régression, alarme_criticite (0 ou 1) en classification",
       "type_probleme": "régression et classification, sélection de variables",
       "unites": "vitesse en tr/min, charge en kN, pression en bar, débit en L/min, vibrations en mm/s, température en °C, émission acoustique en dB, courant en A, puissance en kW, durée de vie en h",
-      "origine_publique": "jeu construit, relevés simulés d'un parc de 150 machines tournantes",
-      "licence_origine": "sans objet, jeu construit",
-      "transformation": "Aucune, simulation produite directement dans ce contexte."
+      "origine_publique": "Iris (Fisher, 1936), UCI Machine Learning Repository, doi:10.24432/C56C76",
+      "licence_origine": "CC BY 4.0",
+      "transformation": "Quatre colonnes de capteurs (vibration globale, température de palier, émission acoustique, courant moteur) sont des mises à l'échelle linéaires des quatre mesures des fleurs, qui gardent leurs valeurs ; les autres colonnes, dont l'indice de dégradation, la durée de vie restante et l'alarme, sont construites, et des cases sont vidées."
     },
     {
       "id": "RUL",
@@ -128,8 +128,8 @@
       "cible": "Duree_Vie_Restante_Cycles (cycles)",
       "type_probleme": "séries temporelles, régression par machine (100 unités)",
       "unites": "cycles en heures, charge en %, vitesse en tr/min, température en K, pression en bar, vibration en mm/s, courant en A, contamination en ppm",
-      "origine_publique": "jeu construit, simulation de 100 machines suivies cycle par cycle jusqu'à la défaillance",
-      "licence_origine": "sans objet, jeu construit",
+      "origine_publique": "jeu simulé, simulation de 100 machines suivies cycle par cycle jusqu'à la défaillance",
+      "licence_origine": "sans objet, jeu simulé",
       "transformation": "Aucune, simulation produite directement dans ce contexte."
     },
     {
@@ -193,7 +193,7 @@
       "resultats": {
         "cellules": 9,
         "lignes": 19,
-        "sha256": "7b9820c49d81e408e9818d79d7f866ab2ddf68006c6527a166198662139a2ed8"
+        "sha256": "d26f58e52222109b3ed0b0ecb095a04a71ed53fe54a7b90601607ec5883d413e"
       },
       "tolerance": {
         "relative": 1e-09,
@@ -202,7 +202,7 @@
       "versions": {
         "python": "3.12.0"
       },
-      "sha256": "7fdc9b1ff97d0d5b934865f213c4a0a233a52ee79b325ab3b9e1a671b1a65f79",
+      "sha256": "781a8047e6b5cda54c6058c656093095ee548117ed4162bf400254c002c75012",
       "duree_s": 0.1,
       "statut": "admis"
     },
@@ -229,7 +229,7 @@
       "resultats": {
         "cellules": 8,
         "lignes": 37,
-        "sha256": "0f595da4f706f3f26eff0a714d835023f689cf44f611f7242c237a52e231aae2"
+        "sha256": "bbff1c2724c077e7701b3e91ada8248c9107f14befb0e7de142b693ba176d1a0"
       },
       "tolerance": {
         "relative": 1e-09,
@@ -238,7 +238,7 @@
       "versions": {
         "python": "3.12.0"
       },
-      "sha256": "349fc07d20e472e27b7408bf2d335d08e0ee27bf78190dcb5e2f5b79a88979d5",
+      "sha256": "27e04d71e5c68c2110d07d6b56d161f6d30ce589bb20284b07ce6eb5dca0ed55",
       "duree_s": 0.2,
       "statut": "admis"
     },
@@ -262,7 +262,7 @@
       "resultats": {
         "cellules": 9,
         "lignes": 31,
-        "sha256": "a1490329ba44245f8afe8be1140a46d4f109d41b7d57d07578bb9dadd63737d1"
+        "sha256": "b3797b9ec668ee7849ad4e8cce0317a1509ecab02322b16abf43addc951e12fc"
       },
       "tolerance": {
         "relative": 1e-09,
@@ -271,7 +271,7 @@
       "versions": {
         "python": "3.12.0"
       },
-      "sha256": "dc5209290034af624ade3771542ec364d77868afacb4fa5d5bd2158ed80373cf",
+      "sha256": "d2c2e1eb9dd7fe923dfe36e164f9436470b025b8a35e51f844d0efe6ed3eac73",
       "duree_s": 0.2,
       "statut": "admis"
     },
@@ -305,7 +305,7 @@
       "versions": {
         "python": "3.12.0"
       },
-      "sha256": "fd9ef86768303f665fe3fa81c2cfe6fdafa240ae53bbb9d762b813894ff1e084",
+      "sha256": "d71f34d505b81bb3f92652b080c604a17b94b1a798ff1d7461e8cbbadcdf8f96",
       "duree_s": 0.1,
       "statut": "admis"
     },
@@ -329,7 +329,7 @@
       "resultats": {
         "cellules": 9,
         "lignes": 27,
-        "sha256": "795070415982c67a1705d7e4659cef435d620a89422aac602809f1e48b3b54c8"
+        "sha256": "406f940fede4dfc8a825b28adef1e768e23fcd86c2289c51aa073dd951d567c0"
       },
       "tolerance": {
         "relative": 1e-09,
@@ -339,7 +339,7 @@
         "numpy": "2.4.6",
         "python": "3.12.0"
       },
-      "sha256": "95166c085b2181c7ca5b1d3192349c4e7232d6439b8d7cbc38c322d148ae205d",
+      "sha256": "2f218c6cfe3131abc21d89262cb99421c2247d14b5788b4e855e1fc6d30d06ed",
       "duree_s": 0.4,
       "statut": "admis"
     },
@@ -365,7 +365,7 @@
       "resultats": {
         "cellules": 23,
         "lignes": 55,
-        "sha256": "4ac4784ef2a1494b9827f190645eea59d9dc7da1a7b58136fc16444105f73df6"
+        "sha256": "22696ea982b880f4c23af9ef4fdbcfc73151a14506fccd02074f242f3bed3c63"
       },
       "tolerance": {
         "relative": 1e-09,
@@ -376,7 +376,7 @@
         "numpy": "2.4.6",
         "python": "3.12.0"
       },
-      "sha256": "17170e7ee429591a388e1c2fa2716a024c8b8bbe41f757d05f00f0799cb191b1",
+      "sha256": "99c51ce46b818f505b07f23ce981717d41d96d37fbedb1b86c502048393ed894",
       "duree_s": 2.6,
       "statut": "admis"
     },
@@ -401,7 +401,7 @@
       "resultats": {
         "cellules": 15,
         "lignes": 30,
-        "sha256": "0860990369d56cf768e2692ed15cb13dfcd2051cdeb4e66bc8dd20c20bec897f"
+        "sha256": "90ba54eb9de5021a8e6335baa6dda9e2be6ec04a5bf087166bc0fd43d2f3313d"
       },
       "tolerance": {
         "relative": 1e-09,
@@ -412,8 +412,8 @@
         "python": "3.12.0",
         "scikit-learn": "1.9.0"
       },
-      "sha256": "e34022acd205ebf2342e352c30f455b2c71475ba460543a015422417c016f082",
-      "duree_s": 1.9,
+      "sha256": "12fe22dc10cf15bddea994bf5e718abaec692fa28a6200fcc546b42158462258",
+      "duree_s": 1.8,
       "statut": "admis"
     },
     {
@@ -449,7 +449,7 @@
         "numpy": "2.4.6",
         "python": "3.12.0"
       },
-      "sha256": "cd0f3a4b4f45a87539fe0aba9f5d04b8af0e2b04e855808a88dcaab781b2ff9b",
+      "sha256": "73b119b7d38ec53a905bf411d70af335f023934d19106c1424d08deac989ab62",
       "duree_s": 0.7,
       "statut": "admis"
     },
@@ -491,7 +491,7 @@
       "resultats": {
         "cellules": 11,
         "lignes": 54,
-        "sha256": "47621baf3620cc550673828e8bda1011bd6b6687163023c8ca4e492c4bd4e45f"
+        "sha256": "b3a21195a2870268e763630cece5988acec30f55431186a8b784fd55f95cf692"
       },
       "tolerance": {
         "relative": 1e-09,
@@ -501,8 +501,8 @@
         "pandas": "3.0.5",
         "python": "3.12.0"
       },
-      "sha256": "8c636d358cbf0d44883d0a0a56703eeedebbe67b5f8dc9f04d2fe333ee39a228",
-      "duree_s": 2.4,
+      "sha256": "6ba8f2c6aa3037dbd737c8623ae488d3b1a8c0860080fede450d8ba7e0d0730b",
+      "duree_s": 2.5,
       "statut": "admis"
     },
     {
@@ -540,9 +540,9 @@
         "8.3"
       ],
       "resultats": {
-        "cellules": 12,
-        "lignes": 37,
-        "sha256": "767729eb5c4d74b68e98d663e7b8ce99d329c5968a6b11ce4558b68f28b05e5a"
+        "cellules": 13,
+        "lignes": 39,
+        "sha256": "929976cdf31b20091979cf78dd80929edae64e6b5322bda8b2d1c9bf2115eedb"
       },
       "tolerance": {
         "relative": 1e-09,
@@ -552,7 +552,7 @@
         "pandas": "3.0.5",
         "python": "3.12.0"
       },
-      "sha256": "02ac6820f2bf89ca70b8aab2b3a4395c4e11abfb94e90b09b4e4e2bc22fb0df7",
+      "sha256": "b676f3410ace0586dbc7724c45fcbd200d1daa271a2258af200a44fd0b5c9e61",
       "duree_s": 1.9,
       "statut": "admis"
     },
@@ -584,8 +584,8 @@
       ],
       "resultats": {
         "cellules": 10,
-        "lignes": 22,
-        "sha256": "69175475c3795887aefb23f16b32986df00e8f047989c8153037075d499a3799"
+        "lignes": 25,
+        "sha256": "fd8860ad17ed6d659e9d9a50a6f238a5891e0af9c0c6b119c3dc8cf2ccd00c0f"
       },
       "tolerance": {
         "relative": 1e-09,
@@ -595,7 +595,7 @@
         "pandas": "3.0.5",
         "python": "3.12.0"
       },
-      "sha256": "dd8e6ef16dd8417632c2a02f21919de4ac3e5764fd7c860a5fb123fbf22216a8",
+      "sha256": "4d9e3048e64cb9130b6b7fcc849ad51da09cbcc207a76eefed14bac9bec9a147",
       "duree_s": 1.3,
       "statut": "admis"
     },
@@ -640,7 +640,7 @@
         "pandas": "3.0.5",
         "python": "3.12.0"
       },
-      "sha256": "d3ea18524ee4122352c03256d69fd82b18f88dc58bc034b6fb1db084e1781fe3",
+      "sha256": "cc42fcee5adce3584f66678a8ace2f85b4e78ad21b20477e68d4bdc8d4a849b2",
       "duree_s": 2.6,
       "statut": "admis"
     },
@@ -664,7 +664,7 @@
       "resultats": {
         "cellules": 6,
         "lignes": 40,
-        "sha256": "b2382a89050951560963e3150e13d1457098f8258804043c717a6cd31ae1b563"
+        "sha256": "4a1f6360f12fba0287dcc85e9f8758c774c0acb22a4b551d647ba3968c5e82bb"
       },
       "tolerance": {
         "relative": 1e-09,
@@ -675,7 +675,7 @@
         "python": "3.12.0",
         "sympy": "1.14.0"
       },
-      "sha256": "5178155f7c17bbe70dbe54b9579f4183579af3679e2939679f526d2f9ee5ef34",
+      "sha256": "88a56548e5f01f6f77f069dd9472f97cd1187dcde7181e782fa2359a0887cdb3",
       "duree_s": 1.3,
       "statut": "admis"
     },
@@ -700,7 +700,7 @@
       "resultats": {
         "cellules": 16,
         "lignes": 30,
-        "sha256": "ba8673bf570071983ee1a4b5a79439f659f2e4bfe7939520f8c2b85e8fbdc4cf"
+        "sha256": "e6213ea9fb0f3e7887eba8077b703846382cfc5e95dbe4e4cc9f01b934e92c9b"
       },
       "tolerance": {
         "relative": 1e-09,
@@ -711,8 +711,8 @@
         "python": "3.12.0",
         "scipy": "1.18.0"
       },
-      "sha256": "7278425b1e5f38e70f6063bd036b58cee282b2de9a79119be277118e644c3a9e",
-      "duree_s": 1.2,
+      "sha256": "5966f2a66c7c2ad1f6c76d3b0fc2da032be5232098643bd5929afe44710ca702",
+      "duree_s": 0.6,
       "statut": "admis"
     },
     {
@@ -736,7 +736,7 @@
       "resultats": {
         "cellules": 20,
         "lignes": 54,
-        "sha256": "df3d393f80231cbc6a7800f785510d0de5feb940ea4ff591b35d8ae9c2c34b53"
+        "sha256": "8904b48246ac494326b0938dd065c2fc88287ec44f4859662a151a6e1be03459"
       },
       "tolerance": {
         "relative": 1e-09,
@@ -748,7 +748,7 @@
         "scipy": "1.18.0",
         "sympy": "1.14.0"
       },
-      "sha256": "898e976331743cca637fd23c5ea26f4c478e5fce8d394b6d851fe70a84161283",
+      "sha256": "42af98a8c95d4cf9cc3eca3330fcb44241f2053f5fc6b67f0ffb7771b77c232b",
       "duree_s": 1.3,
       "statut": "admis"
     },
@@ -772,7 +772,7 @@
       "resultats": {
         "cellules": 11,
         "lignes": 24,
-        "sha256": "3b0fbd26d689042ba6121cf37dbb749a2b6030a777c50c2960c87b5b88fa6d58"
+        "sha256": "1d2d9363ab148fe54509cecbcef2b7eb74db5bed905490563161af656e4a3824"
       },
       "tolerance": {
         "relative": 1e-09,
@@ -783,7 +783,7 @@
         "python": "3.12.0",
         "scipy": "1.18.0"
       },
-      "sha256": "c89e728bb6e851d15bf57726827ced0018f3e4d9106f29f2f89fbbe8ae8c8de9",
+      "sha256": "1303ff59d4d7549a342c134509e8cdfd45c94898ea8196d9673c79c960f3e28a",
       "duree_s": 0.8,
       "statut": "admis"
     },
@@ -807,7 +807,7 @@
       "resultats": {
         "cellules": 9,
         "lignes": 18,
-        "sha256": "1cec383a71ebcb9692c7f9e9cbec63dcfe59b134f14ace447d1926d524b6fd2a"
+        "sha256": "2ad1cfa59a65379b539629d367814b5be5bd3260cc2707fd4970c8f1dc086baf"
       },
       "tolerance": {
         "relative": 1e-09,
@@ -818,7 +818,7 @@
         "python": "3.12.0",
         "scipy": "1.18.0"
       },
-      "sha256": "8c646cbe322ca79dd479ba9cc51b97def19e6124486dbd1e4ac7a439c97832ad",
+      "sha256": "a4fee9849bd8994caec5175be7521fdc8f6174f84b819909bcab55a17c344790",
       "duree_s": 0.7,
       "statut": "admis"
     },
@@ -851,8 +851,8 @@
       ],
       "resultats": {
         "cellules": 17,
-        "lignes": 27,
-        "sha256": "5fca288c932ff1054db75d98420fd5a57eed80e1857f524ba52ce01e72ee1a84"
+        "lignes": 29,
+        "sha256": "ebbb2527d1e3cfa7a8f163cf21488a2cff5a7ce0f2e7aecaaacc82debd2fdacd"
       },
       "tolerance": {
         "relative": 1e-09,
@@ -864,8 +864,8 @@
         "python": "3.12.0",
         "scipy": "1.18.0"
       },
-      "sha256": "da388b52c28db721269ed3c9c5d2698f6b32ba915eb4361e0cdad4c7ff90a2cd",
-      "duree_s": 2.2,
+      "sha256": "7bfb74735d422b2326c6094d8d42d1493dd4d17e759216d0f811a750783b03d9",
+      "duree_s": 2.3,
       "statut": "admis"
     },
     {
@@ -888,8 +888,8 @@
       ],
       "resultats": {
         "cellules": 12,
-        "lignes": 25,
-        "sha256": "1d89ba1ad1a57bf0c5027cc9c59ad440ebae1853701e773e709518d3c43cae32"
+        "lignes": 26,
+        "sha256": "162d88aaa74c4b1a45e30a783b65982c429ff15f6d4eec529f431c532db65345"
       },
       "tolerance": {
         "relative": 1e-09,
@@ -900,7 +900,7 @@
         "python": "3.12.0",
         "scipy": "1.18.0"
       },
-      "sha256": "6139414bbc84699e37509caf6065b3f2c9d0c64a66d1efb3e25b5769daa974c9",
+      "sha256": "99cd411a20fb2863e5bd5d93e26a2e2c727e3029309f6ca20bd0e42da3ec946a",
       "duree_s": 1.1,
       "statut": "admis"
     },
@@ -938,7 +938,7 @@
         "scipy": "1.18.0",
         "sympy": "1.14.0"
       },
-      "sha256": "549139a5a41e2fdc5f0f542df445b2451b849abb20a1be9540a5f9c164cd7f8b",
+      "sha256": "89469fbe19407437dcf9c000e59902df3683d12d8cd707ed1a68541c02592b5d",
       "duree_s": 4.5,
       "statut": "admis"
     },
@@ -976,8 +976,8 @@
       ],
       "resultats": {
         "cellules": 22,
-        "lignes": 96,
-        "sha256": "c3d5a1dcace154af90dc4a5659aaab6784b2254cd5d88f27e614cecad5973847"
+        "lignes": 98,
+        "sha256": "b678dac8fbc3d4b485541192c729dd7a78868808fe163007feffc547389eed8f"
       },
       "tolerance": {
         "relative": 1e-09,
@@ -992,7 +992,7 @@
         "scipy": "1.18.0",
         "seaborn": "0.13.2"
       },
-      "sha256": "3c7df46fd88d466f6e4a6899be01ddb7ebdcfb6d2820ae400aedf2650668c157",
+      "sha256": "7a450f0b745b99fa999bb485fdc32e4d32520dc66f2794594487cf6f979d8c99",
       "duree_s": 6.9,
       "statut": "admis"
     },
@@ -1003,7 +1003,7 @@
       "partie": 5,
       "titre_partie": "Des données au modèle",
       "section": 1,
-      "titre_section": "Préparer les données : ENISE",
+      "titre_section": "Préparer les données sans fuite",
       "mode": "resultats_attendus",
       "jeux": [
         {
@@ -1030,8 +1030,8 @@
       ],
       "resultats": {
         "cellules": 9,
-        "lignes": 69,
-        "sha256": "5846414a6edf5a10e290ae8f252930f3366dd6ab3f2409b42f9702b7d7fa039d"
+        "lignes": 71,
+        "sha256": "caae45cb5453cc66c7fa6200b318862463c752c469515b23b71e9d4244d58214"
       },
       "tolerance": {
         "relative": 1e-09,
@@ -1045,8 +1045,8 @@
         "scikit-learn": "1.9.0",
         "scipy": "1.18.0"
       },
-      "sha256": "7c8923dd75aad29ede45cd7c373f648357358594c42f604403cc550fe8024dd2",
-      "duree_s": 13.9,
+      "sha256": "599046bd45a7d93e2b0506dea76d415f191b4538cc25e32ad4bfa4d11e4b6c64",
+      "duree_s": 13.6,
       "statut": "admis"
     },
     {
@@ -1096,9 +1096,9 @@
         "19.7"
       ],
       "resultats": {
-        "cellules": 21,
-        "lignes": 65,
-        "sha256": "86e674d89307d9788e8fd1babc71167082b2d73a078dad12da03583bd29b11a5"
+        "cellules": 22,
+        "lignes": 66,
+        "sha256": "f7beccbf4235d450cddcb22e7c286b6adf7fee8f61816107df211efda07a9fab"
       },
       "tolerance": {
         "relative": 1e-09,
@@ -1124,8 +1124,8 @@
         "pandas": "3.0.5",
         "python": "3.12.0"
       },
-      "sha256": "c51ff7682dbbc9c1bd826c13221cdceb49044b2462ade35c8eadfa4cff86283b",
-      "duree_s": 6.3,
+      "sha256": "b24a913f2d0a5b0df988050838398fbbd0b492491ba7cbef980c5968b7211af9",
+      "duree_s": 6.5,
       "statut": "admis"
     },
     {
@@ -1154,8 +1154,8 @@
       ],
       "resultats": {
         "cellules": 7,
-        "lignes": 31,
-        "sha256": "09bee6bc09688377b4a02c5e8368d4c0d50a327fd56b4a3acfc9b7d6c7a83238"
+        "lignes": 32,
+        "sha256": "422bac5eb7b0a3244f75d2ca5af397a7548bb0a2866605d591179682fb54c82a"
       },
       "tolerance": {
         "relative": 1e-09,
@@ -1167,7 +1167,7 @@
         "python": "3.12.0",
         "scikit-learn": "1.9.0"
       },
-      "sha256": "24957ade57b2e2cc64ddfd3cd3b4e6763faec15829a363376e497b1347d9b927",
+      "sha256": "cf56919b615c9539282e9386e83d86adeb926718f97b85daaba8e1abd9aa3618",
       "duree_s": 3.0,
       "statut": "admis"
     }
@@ -1177,10 +1177,10 @@
     {
       "id": "meca",
       "fichier": "outils/meca.py",
-      "sha256": "75e40c3f896835515ec32cfafab548deba4a841ade72b9f5e73570f906a7c533",
+      "sha256": "2d5a5f9931d26a6d4b163dd8cb2cada2f2f78552ce740fb8c9f132f623dd755f",
       "licence": "MIT",
       "tests": "outils/tests/test_meca.py",
-      "cas_verts": 18,
+      "cas_verts": 20,
       "dependances": [
         "matplotlib",
         "numpy",
@@ -1198,7 +1198,7 @@
     {
       "id": "meca_donnees",
       "fichier": "outils/meca_donnees.py",
-      "sha256": "04f8de13dbd93a9d582397350f4eccf619edd481dfe8c3583cab612dcaa400c2",
+      "sha256": "76166d8525ecf5a2c66124bde1fdf265ce3616341c357edf837c629612656f48",
       "licence": "MIT",
       "tests": "outils/tests/test_meca_donnees.py",
       "cas_verts": 7,

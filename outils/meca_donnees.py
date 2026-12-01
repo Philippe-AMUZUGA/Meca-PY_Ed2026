@@ -553,16 +553,19 @@ def elimination_recursive(X_train, y_train, X_test, modele=None, n=4, cv=None):
     return transformer_xSelecter, transformer_xSelecter.transform(X_train), transformer_xSelecter.transform(X_test)
 
 
-def controle_selection(X_train, y_train, classement, modele=None, cv=5, ax=None):
-    """Amont : S-4. Score de validation croisée selon le nombre de colonnes gardées, rangées du meilleur au pire.
-    >>> a = pd.DataFrame({"u": np.arange(30.0), "v": np.arange(30.0) % 3}); s = controle_selection(a, 2 * a["u"], ["u", "v"])
-    >>> len(s), bool(s[0] > 0.99)
-    (2, True)
+def controle_selection(X_train, y_train, voie="test F", modele=None, cv=5, ax=None):
+    """Amont : S-4. Score de validation sans fuite selon le nombre de colonnes gardées (test F ou RFE rejoué dans chaque pli).
+    >>> a = pd.DataFrame({"u": np.arange(30.0), "v": np.arange(30.0) % 3}); s = controle_selection(a, 2 * a["u"] + a["v"])
+    >>> len(s), bool(s[0] > 0.9), bool(s[1] > 0.99)
+    (2, True, True)
     """
-    modele = LinearRegression() if modele is None else modele
-    scores = [cross_val_score(modele, X_train[classement[:k]], y_train, cv=cv).mean() for k in range(1, len(classement) + 1)]
+    selecteur, cle = {"test F": (SelectKBest(f_regression), "k"), "RFE": (RFE(LinearRegression()), "n_features_to_select")}[voie]
+    chaine = Pipeline([("imputer", SimpleImputer(strategy="median")), ("scaler", MinMaxScaler()), ("selection", selecteur),
+                       ("modele", LinearRegression() if modele is None else modele)])
+    grille = {"selection__" + cle: list(range(1, X_train.shape[1] + 1))}
+    scores = GridSearchCV(chaine, grille, cv=cv).fit(X_train, y_train).cv_results_["mean_test_score"]
     if ax is not None:
-        ax.plot(range(1, len(scores) + 1), scores, marker="o", color="black")
+        ax.plot(range(1, len(scores) + 1), scores, marker="o", label=voie)
         ax.set_xlabel("nombre de variables gardées"); ax.set_ylabel("score de validation")
     return scores
 
