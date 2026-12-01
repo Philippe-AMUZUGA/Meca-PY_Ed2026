@@ -462,12 +462,15 @@ def mise_echelle_standard(X_train, X_test):
 
 
 def choisir_echelle(X_train, part_aberrants=0.01):
-    """Amont : N-3, EDA-11. Par colonne : robuste (médiane, quartiles) si trop d'aberrants de Tukey, sinon standard.
+    """Amont : N-3, EDA-11. Par colonne, sur les valeurs présentes : robuste (médiane, quartiles) si trop d'aberrants de
+    Tukey et un écart interquartile non nul, sinon standard.
     >>> choix, tr = choisir_echelle(JOUET[["epaisseur_mm", "charge_kN"]], 0.1); choix
     {'epaisseur_mm': 'robuste', 'charge_kN': 'standard'}
     """
-    hors = {c: float(aberrants_tukey(X_train[c])[2].mean()) for c in X_train}
-    choix = {c: "robuste" if part > part_aberrants else "standard" for c, part in hors.items()}
+    presents = {c: X_train[c].dropna() for c in X_train}
+    robuste = {c: aberrants_tukey(x)[2].mean() > part_aberrants and x.quantile(0.75) > x.quantile(0.25)
+               for c, x in presents.items()}
+    choix = {c: "robuste" if robuste[c] else "standard" for c in X_train}
     groupes = [(nom, ECHELLES[nom](), [c for c in choix if choix[c] == nom]) for nom in ("standard", "robuste")]
     transformer_Scaler = ColumnTransformer([g for g in groupes if g[2]], verbose_feature_names_out=False)
     return choix, transformer_Scaler.set_output(transform="pandas")
@@ -559,9 +562,9 @@ def controle_selection(X_train, y_train, voie="test F", modele=None, cv=5, ax=No
     >>> len(s), bool(s[0] > 0.9), bool(s[1] > 0.99)
     (2, True, True)
     """
-    selecteur, cle = {"test F": (SelectKBest(f_regression), "k"), "RFE": (RFE(LinearRegression()), "n_features_to_select")}[voie]
-    chaine = Pipeline([("imputer", SimpleImputer(strategy="median")), ("scaler", MinMaxScaler()), ("selection", selecteur),
-                       ("modele", LinearRegression() if modele is None else modele)])
+    modele = LinearRegression() if modele is None else modele
+    selecteur, cle = {"test F": (SelectKBest(f_regression), "k"), "RFE": (RFE(clone(modele)), "n_features_to_select")}[voie]
+    chaine = Pipeline([("imputer", SimpleImputer(strategy="median")), ("scaler", MinMaxScaler()), ("selection", selecteur), ("modele", modele)])
     grille = {"selection__" + cle: list(range(1, X_train.shape[1] + 1))}
     scores = GridSearchCV(chaine, grille, cv=cv).fit(X_train, y_train).cv_results_["mean_test_score"]
     if ax is not None:
