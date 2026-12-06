@@ -21,7 +21,7 @@ l'indice, il faut écarter l'état. La classe de productivité est elle aussi
 un recodage, aux seuils 70 et 100 pièces par heure.
 
 Rôle pédagogique. Lecture, nettoyage et regroupements (chapitres 7 et 9),
-distributions, densités, paires, régression, violons et facettes (17), ENISE
+distributions, densités, paires, régression, violons et facettes (17), ENNISE
 (18), classification et régression (19). Exactement trois capteurs ont des
 vides : trois tirages de Bernoulli indépendants de probabilité 0,10, posés
 après les calculs, indépendants de toutes les valeurs (MCAR par construction).

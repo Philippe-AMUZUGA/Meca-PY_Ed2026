@@ -5,7 +5,7 @@ Depuis la racine du dépôt :
 
     python -m unittest discover -s outils/tests
 
-Trois familles : les exemples des docstrings (doctest), les fonctions reprises du code de l'auteur (nombre et exemples),
+Trois familles : les exemples des docstrings (doctest), les fonctions reprises du code d'origine (nombre et exemples),
 et des valeurs de référence calculées par ailleurs (valeurs exactes du calcul symbolique, jeux du dépôt).
 """
 import doctest
@@ -52,10 +52,10 @@ class TestDoctest(unittest.TestCase):
         self.assertGreaterEqual(resultat.attempted, 80)
 
 
-class TestFonctionsAuteur(unittest.TestCase):
-    def test_quinze_fonctions_de_l_auteur_presentes_et_testees(self):
-        self.assertEqual(len(meca.FONCTIONS_AUTEUR), 15)
-        for nom in meca.FONCTIONS_AUTEUR:
+class TestFonctionsOrigine(unittest.TestCase):
+    def test_quinze_fonctions_d_origine_presentes_et_testees(self):
+        self.assertEqual(len(meca.FONCTIONS_ORIGINE), 15)
+        for nom in meca.FONCTIONS_ORIGINE:
             fonction = getattr(meca, nom)
             self.assertTrue(inspect.isfunction(fonction), nom)
             self.assertIn(">>>", fonction.__doc__ or "", "pas d'exemple doctest : " + nom)
@@ -128,7 +128,7 @@ class TestPandas(unittest.TestCase):
         self.assertEqual(sum(ecarts.values()), 0)
 
 
-class TestPretraitementAuteur(unittest.TestCase):
+class TestPretraitementHistorique(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.plaque = lire_jeu("Plaque_Trouee_FEA")
@@ -140,7 +140,7 @@ class TestPretraitementAuteur(unittest.TestCase):
         self.assertEqual(X_train.shape[1], 1)
 
     def test_ordre_sans_fuite_laisse_le_test_intact(self):
-        _, X_test_a, _, _ = meca.preprocessing(self.plaque.copy(), ordre="auteur")
+        _, X_test_a, _, _ = meca.preprocessing(self.plaque.copy(), ordre="historique")
         X_train_s, X_test_s, _, _ = meca.preprocessing(self.plaque.copy(), ordre="sans_fuite")
         self.assertEqual(len(X_test_s), 20)
         self.assertEqual(len(X_train_s), 79)
@@ -193,7 +193,7 @@ class TestReseaux(unittest.TestCase):
         assert_allclose(a.mean(axis=0), 0.0, atol=1e-12)
         assert_allclose(moyenne, serie[:15].mean(axis=0))      # la moyenne ignore le test
 
-    def test_utilitaires_de_l_auteur(self):
+    def test_utilitaires_d_origine(self):
         assert_allclose(meca.minmax_scale_01([0.0, 5.0, 10.0]), [0.0, 0.5, 1.0])
         assert_allclose(meca.safe_div(np.array([1.0]), np.array([0.0])), [0.0])
         m, b = meca.fit_line([0.0, 1.0, 2.0], [1.0, 3.0, 5.0])

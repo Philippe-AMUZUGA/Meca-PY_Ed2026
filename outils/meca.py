@@ -9,12 +9,12 @@ Pour les rejouer tous :
 Le module se lit dans l'ordre du livre :
 
     1. calculs de résistance des matériaux (chapitre 3) et Monte-Carlo (chapitre 4) ;
-    2. outils de l'auteur pour mettre à l'échelle, borner, tracer une droite (chapitres 5 et 19) ;
+    2. outils d'origine pour mettre à l'échelle, borner, tracer une droite (chapitres 5 et 19) ;
     3. lecture, contrôle et horodatage des classeurs de mesures (chapitres 7 à 9) ;
-    4. prétraitement et évaluation en quatre temps, noms de l'auteur (chapitre 19) ;
+    4. prétraitement et évaluation en quatre temps, noms d'origine (chapitre 19) ;
     5. données prêtes pour les réseaux de neurones (chapitre 19).
 
-Les noms anglais `preprocessing_*` et `evaluation_*` sont ceux de l'auteur : ils sont gardés tels quels.
+Les noms anglais `preprocessing_*` et `evaluation_*` sont ceux de l'outil d'origine : ils sont gardés tels quels.
 """
 import math
 
@@ -23,8 +23,8 @@ import pandas as pd
 
 __version__ = "1.0.0"
 
-# Les 15 fonctions reprises du code de l'auteur, sous leur nom.
-FONCTIONS_AUTEUR = (
+# Les 15 fonctions reprises du code d'origine, sous leur nom.
+FONCTIONS_ORIGINE = (
     "preprocessing_imputation", "preprocessing_outliers", "preprocessing_Xy", "preprocessing",
     "evaluation_perf", "evaluation_lc", "model_equation",
     "scale_to_range", "clip_round", "safe_div", "minmax_scale_01", "_format_unique_values",
@@ -104,10 +104,11 @@ def tau_MPa(d_mm, T_Nm):
     return 16 * T_Nm * 1000 / (math.pi * d_mm**3)
 
 
-def dichotomie(g, a, b, tolerance=0.005):
+def dichotomie(g, a, b, tolerance=0.005, tours_max=200):
     """Zéro de g dans [a, b] par dichotomie : rend (solution, nombre de tours).
 
-    g doit changer de signe entre a et b. La boucle s'arrête quand l'encadrement fait moins que la tolérance.
+    g doit changer de signe entre a et b ; les signes se comparent, sans produit qui s'arrondirait à zéro. La boucle
+    s'arrête quand l'encadrement fait moins que la tolérance ; au-delà de tours_max tours, la tolérance est refusée.
 
     >>> x, tours = dichotomie(lambda d: tau_MPa(d, 500.0) - 60.0, 10.0, 100.0)
     >>> round(x, 2), tours
@@ -116,16 +117,36 @@ def dichotomie(g, a, b, tolerance=0.005):
     Traceback (most recent call last):
         ...
     ValueError: g ne change pas de signe entre a et b
+    >>> dichotomie(lambda x: 1e-200, 0.0, 1.0)
+    Traceback (most recent call last):
+        ...
+    ValueError: g ne change pas de signe entre a et b
+    >>> dichotomie(lambda x: x - 1.5, 1.0, 2.0, tolerance=1e-20)
+    Traceback (most recent call last):
+        ...
+    ValueError: tolérance trop fine pour la précision des flottants
     """
-    if g(a) * g(b) > 0:
+    if not (a < b and tolerance > 0):
+        raise ValueError("Il faut a < b et une tolérance positive")
+    g_a, g_b = g(a), g(b)
+    if not (math.isfinite(g_a) and math.isfinite(g_b)):
+        raise ValueError("g doit être finie aux deux bornes")
+    if g_a == 0:
+        return a, 0
+    if g_b == 0:
+        return b, 0
+    if (g_a > 0) == (g_b > 0):
         raise ValueError("g ne change pas de signe entre a et b")
+    positif_a = g_a > 0                  # signe de g à gauche : il ne change plus
     tours = 0
     while b - a > tolerance:
+        if tours == tours_max:
+            raise ValueError("tolérance trop fine pour la précision des flottants")
         milieu = (a + b) / 2
-        if g(a) * g(milieu) <= 0:
-            b = milieu           # le signe change dans la moitié gauche
+        if (g(milieu) > 0) == positif_a:
+            a = milieu           # même signe qu'à gauche : le signe change dans la moitié droite
         else:
-            a = milieu           # il change dans la moitié droite
+            b = milieu           # signe opposé : il change dans la moitié gauche
         tours = tours + 1
     return (a + b) / 2, tours
 
@@ -150,7 +171,7 @@ def jeu_monte_carlo(cotes, tirages, rng):
     return jeu
 
 
-# Partie 2. Outils de l'auteur : mise à l'échelle, bornes, droite et légendes (chapitres 5 et 19)
+# Partie 2. Outils d'origine : mise à l'échelle, bornes, droite et légendes (chapitres 5 et 19)
 
 def scale_to_range(series, new_min, new_max):
     """Met une série à l'échelle [new_min, new_max] ; une série constante rend le milieu de l'intervalle.
@@ -334,7 +355,7 @@ def verifier_bornes(df, bornes, arreter=True):
 
 
 def indexer_horodatage(df_in, depart, colonne="time", unite="D", arrondi="h", nom="Horodatage"):
-    """Remplace une colonne de temps relatif par un index de dates (démarche de l'auteur).
+    """Remplace une colonne de temps relatif par un index de dates (démarche d'origine).
 
     La colonne `colonne` compte le temps écoulé depuis `depart`, dans l'unité de la fiche du jeu ;
     l'index obtenu est arrondi à `arrondi` puis nommé `nom`.
@@ -354,12 +375,12 @@ def indexer_horodatage(df_in, depart, colonne="time", unite="D", arrondi="h", no
     return df
 
 
-# Partie 4. Prétraitement et évaluation en quatre temps, noms de l'auteur (chapitre 19)
+# Partie 4. Prétraitement et évaluation en quatre temps, noms d'origine (chapitre 19)
 
 def preprocessing_imputation(df_in):
     """Prétraitement propre au jeu de la plaque trouée : colonnes utiles, section, contrainte nominale, Kt.
 
-    Le jeu de l'auteur porte les colonnes de la simulation par éléments finis ; on garde d0 (diamètre du trou)
+    Le jeu d'origine porte les colonnes de la simulation par éléments finis ; on garde d0 (diamètre du trou)
     et Kt = contrainte maximale / contrainte nominale, avec une force de 1000 N.
 
     >>> d = pd.DataFrame({"Unnamed: 0": [0], "L": [400], "h": [200], "k": [20], "x0": [200], "y0": [100],
@@ -429,7 +450,7 @@ def preprocessing(df_in, ordre="sans_fuite"):
 
     L'appel ordinaire (ordre="sans_fuite") découpe avant tout filtrage : les aberrants ne sont cherchés et retirés
     que dans l'apprentissage, et le test garde les lignes et les valeurs du tirage brut.
-    ordre="auteur" rejoue l'enchaînement historique de l'auteur, imputation, aberrants, X et y, puis découpage :
+    ordre="historique" rejoue l'enchaînement historique, imputation, aberrants, X et y, puis découpage :
     le test y est choisi parmi des lignes déjà filtrées. Il ne sert que de contre-exemple, et se demande
     explicitement. Le jeu attendu est celui de preprocessing_imputation.
 
@@ -441,7 +462,7 @@ def preprocessing(df_in, ordre="sans_fuite"):
     >>> X_train, X_test, y_train, y_test = preprocessing(d)
     >>> (len(X_train), len(X_test))
     (39, 10)
-    >>> X_train, X_test, y_train, y_test = preprocessing(d, ordre="auteur")
+    >>> X_train, X_test, y_train, y_test = preprocessing(d, ordre="historique")
     >>> (len(X_train), len(X_test))
     (39, 10)
     """
@@ -452,7 +473,7 @@ def preprocessing(df_in, ordre="sans_fuite"):
         X, y = preprocessing_Xy(df_in)
         X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=0)
         X_train, y_train = preprocessing_Xy(preprocessing_outliers(pd.concat([X_train, y_train], axis=1)))
-    elif ordre == "auteur":                      # contre-exemple : le test est tiré de lignes déjà filtrées
+    elif ordre == "historique":                      # contre-exemple : le test est tiré de lignes déjà filtrées
         df_in = preprocessing_outliers(df_in)
         X, y = preprocessing_Xy(df_in)
         X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=0)

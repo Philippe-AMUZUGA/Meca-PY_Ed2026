@@ -1,16 +1,16 @@
 # -*- coding: utf-8 -*-
 # SPDX-License-Identifier: MIT
-"""Briques clé en main pour explorer un jeu de données (EDA) et le préparer (ENISE), avant tout modèle.
+"""Briques clé en main pour explorer un jeu de données (EDA) et le préparer (ENNISE), avant tout modèle.
 
 Quarante-cinq briques de quinze lignes au plus, rangées dans l'ordre des chapitres (liste ORDRE_EMPLOI), qui est celui du
-livre Méca-IA : l'exploration, puis les opérations ENISE dans l'ordre du sigle (encoder, normaliser, imputer, sélectionner,
-extraire), puis l'assemblage. Chacune cite sa brique amont dans la première ligne de sa documentation et porte un
-exemple testé par doctest :
+livre Méca-IA : l'exploration, dont l'exclusion des colonnes inutiles, puis les opérations ENNISE restantes dans l'ordre
+du sigle (encoder, normaliser, imputer, sélectionner, extraire), puis l'assemblage. Chacune cite sa brique amont dans la
+première ligne de sa documentation et porte un exemple testé par doctest :
 
     python meca_donnees.py        lance les exemples et contrôle les quinze lignes, la brique amont et l'ordre.
 
-Les noms suivent les habitudes de l'auteur et ceux du livre Méca-IA : df et data, df_in, X_train, y_train,
-`preprocessing_Xy`, `liens_entre`, `preparer`, et un nom par opération ENISE (transformer_Encoder, transformer_Scaler,
+Les noms suivent les ceux du livre Méca-IA : df et data, df_in, X_train, y_train,
+`preprocessing_Xy`, `liens_entre`, `preparer`, et un nom par opération ENNISE (transformer_Encoder, transformer_Scaler,
 transformer_Imputer, transformer_xSelecter, transformer_xEngineer), quel que soit l'objet scikit-learn employé.
 L'ordre dans lequel un projet enchaîne les opérations (imputer d'abord) n'est pas celui du sigle : c'est ORDRE_OPERATIONS.
 
@@ -46,8 +46,10 @@ from sklearn.preprocessing import (Binarizer, FunctionTransformer, KBinsDiscreti
                                    OneHotEncoder, OrdinalEncoder, PolynomialFeatures, PowerTransformer, RobustScaler,
                                    StandardScaler)
 
-# Ordre des opérations de la fiche de décisions : on exclut, on impute, on encode, on met à l'échelle, on extrait.
-ORDRE_OPERATIONS = ["exclure", "imputer", "encoder", "mettre à l'échelle", "transformer", "extraire", "sélectionner"]
+# Ordre des opérations de la fiche de décisions : on exclut, on impute, on encode, on transforme et on extrait en unités
+# physiques, puis on met à l'échelle, enfin on sélectionne. Cet ordre est une configuration : on le modifie quand une
+# grandeur physique doit se former sur les mesures brutes.
+ORDRE_OPERATIONS = ["exclure", "imputer", "encoder", "transformer", "extraire", "mettre à l'échelle", "sélectionner"]
 ECHELLES = {"standard": StandardScaler, "robuste": RobustScaler, "minmax": MinMaxScaler}
 
 # Tableau minuscule pour les exemples testés : une mesure manquante, une valeur aberrante, une colonne constante.
@@ -60,7 +62,7 @@ JOUET = pd.DataFrame({
 
 # Ordre des briques : (identifiant, fonction, section du livre, briques amont). C'est l'ordre des chapitres, et celui
 # du livre Méca-IA : l'exploration (profil, constantes, distributions et valeurs atypiques, paires et corrélations,
-# tableau croisé, fiche), puis le découpage, puis l'ENISE dans l'ordre du sigle (B04-1 encoder, B04-2 normaliser,
+# tableau croisé, fiche), puis le découpage, puis l'ENNISE dans l'ordre du sigle (B04-1 encoder, B04-2 normaliser,
 # B04-3 imputer, B04-4 sélectionner, B04-5 extraire), enfin l'assemblage (B04-6). L'ordre dans lequel un projet
 # enchaîne les opérations, imputer d'abord, est celui de ORDRE_OPERATIONS et de la fiche de décisions.
 ORDRE_EMPLOI = [
@@ -291,7 +293,7 @@ def aberrants_tukey(serie, k=1.5):
 def fiche_decisions(df, cible, exclure=()):
     """Amont : EDA-11. Fiche de décisions : variable, constat, opération prévue, rangées dans l'ordre d'emploi.
     >>> fiche_decisions(JOUET, "etat", exclure=["longueur_mm"]).iloc[:, 2].tolist()
-    ['exclure', 'imputer', 'imputer', 'encoder', "mettre à l'échelle", 'transformer']
+    ['exclure', 'imputer', 'imputer', 'encoder', 'transformer', "mettre à l'échelle"]
     """
     cols = [c for c in df.columns if c not in (cible, *exclure)]
     num = [c for c in cols if pd.api.types.is_numeric_dtype(df[c]) and not pd.api.types.is_bool_dtype(df[c])]
@@ -379,7 +381,8 @@ def evaluation_lc(model, X_train, y_train, scoring="r2", ax=None):
     return tailles, appr.mean(axis=1), valid.mean(axis=1)
 
 
-# ENISE : dans l'ordre du sigle, comme le livre Méca-IA (encoder, normaliser, imputer, sélectionner, extraire)
+# ENNISE : dans l'ordre du sigle, comme le livre Méca-IA (l'exclusion est faite plus haut par colonnes_inutiles et
+# fiche_decisions ; ici : encoder, normaliser, imputer, sélectionner, extraire)
 # Un projet les enchaîne dans un autre ordre (ORDRE_OPERATIONS : imputer d'abord). Chaque réglage est appris sur
 # l'apprentissage (fit), puis appliqué aux deux parties (transform) : le test ne règle rien.
 
@@ -436,25 +439,28 @@ def pourquoi_echelles(x, y):
 
 def mise_echelle_minmax(X_train, X_test):
     """Amont : N-1. MinMaxScaler appris sur l'apprentissage, vérifié contre le calcul à la main ; renvoie (scaler, A, T).
-    >>> a = pd.DataFrame({"x": [0.0, 5.0, 10.0]}); s, A, T = mise_echelle_minmax(a, pd.DataFrame({"x": [15.0]}))
-    >>> A["x"].tolist(), T["x"].tolist()
-    ([0.0, 0.5, 1.0], [1.5])
+    >>> a = pd.DataFrame({"x": [0.0, 5.0, 10.0], "c": 5.0}); s, A, T = mise_echelle_minmax(a, pd.DataFrame({"x": [15.0], "c": 7.0}))
+    >>> A["x"].tolist(), T["x"].tolist(), A["c"].tolist(), T["c"].tolist()
+    ([0.0, 0.5, 1.0], [1.5], [0.0, 0.0, 0.0], [2.0])
     """
-    a_la_main = (X_train - X_train.min()) / (X_train.max() - X_train.min())
+    etendue = (X_train.max() - X_train.min()).replace(0, 1)          # étendue nulle : 1, comme MinMaxScaler
+    a_la_main = (X_train - X_train.min()) / etendue
     transformer_Scaler = MinMaxScaler().set_output(transform="pandas").fit(X_train)
     A, T = transformer_Scaler.transform(X_train), transformer_Scaler.transform(X_test)
+    assert A.isna().equals(a_la_main.isna()), "cases vides aux mêmes places"
     assert np.allclose(A.fillna(0), a_la_main.fillna(0)), "le calcul à la main doit égaler MinMaxScaler"
     return transformer_Scaler, A, T
 
 
 def mise_echelle_standard(X_train, X_test):
     """Amont : N-2. StandardScaler appris sur l'apprentissage, vérifié contre numpy ; renvoie (scaler, A, T).
-    >>> a = pd.DataFrame({"x": [1.0, 2.0, 3.0]}); s, A, T = mise_echelle_standard(a, pd.DataFrame({"x": [5.0]}))
-    >>> round(float(A["x"].std(ddof=0)), 6), round(float(T["x"].iloc[0]), 4)
-    (1.0, 3.6742)
+    >>> a = pd.DataFrame({"x": [1.0, 2.0, 3.0], "c": 5.0}); s, A, T = mise_echelle_standard(a, pd.DataFrame({"x": [5.0], "c": 7.0}))
+    >>> round(float(A["x"].std(ddof=0)), 6), round(float(T["x"].iloc[0]), 4), A["c"].tolist(), T["c"].tolist()
+    (1.0, 3.6742, [0.0, 0.0, 0.0], [2.0])
     """
     x = X_train.to_numpy(float)
-    a_la_main = (x - np.nanmean(x, axis=0)) / np.nanstd(x, axis=0)
+    ecart = np.nanstd(x, axis=0)
+    a_la_main = (x - np.nanmean(x, axis=0)) / np.where(ecart == 0, 1.0, ecart)     # écart nul : 1, comme StandardScaler
     transformer_Scaler = StandardScaler().set_output(transform="pandas").fit(X_train)
     A, T = transformer_Scaler.transform(X_train), transformer_Scaler.transform(X_test)
     assert np.allclose(A.to_numpy(), a_la_main, equal_nan=True), "le calcul numpy doit égaler StandardScaler"
@@ -574,7 +580,7 @@ def controle_selection(X_train, y_train, voie="test F", modele=None, cv=5, ax=No
 
 
 def preprocessing_grandeurs(df_in, exclure=()):
-    """Amont : S-5. Nettoyage du suivi de production (nom de l'auteur) : colonnes écartées, énergie par pièce.
+    """Amont : S-5. Nettoyage du suivi de production (nom d'origine) : colonnes écartées, énergie par pièce.
     >>> t = pd.DataFrame({"consommation_electrique_en_kWh_par_heure": [12.0], "productivite_moyenne_en_pieces_par_heure": [60.0]})
     >>> round(float(preprocessing_grandeurs(t)["energie_par_piece_kWh"].iloc[0]), 2)
     0.2
@@ -631,7 +637,7 @@ def transformer_fonction(X_train, X_test, f, f_inverse=None):
 
 
 def workflow_quatre_temps():
-    """Amont : X-4. Les quatre temps de l'auteur : référence, standardisation sans pipeline, pipeline, amélioration.
+    """Amont : X-4. Les quatre temps d'origine : référence, standardisation sans pipeline, pipeline, amélioration.
     >>> [temps for temps, geste in workflow_quatre_temps()]
     ['1 Référence', '2 Standardisation sans pipeline', '3 Pipeline', "4 Boucle d'amélioration"]
     """
@@ -659,8 +665,8 @@ def preparer(num_cols, cat_cols, k="all", xeng="passthrough", score=f_regression
     >>> preparer(["epaisseur_mm"], ["materiau"]).fit(X, y).transform(X).shape
     (6, 3)
     """
-    num_cols_pipe = Pipeline(steps=[("imputer", SimpleImputer(strategy="median")), ("scaler", StandardScaler()),
-                                    ("xeng", xeng)])
+    num_cols_pipe = Pipeline(steps=[("imputer", SimpleImputer(strategy="median")), ("xeng", xeng),
+                                    ("scaler", StandardScaler())])
     cat_cols_pipe = Pipeline(steps=[("imputer", SimpleImputer(strategy="most_frequent")),
                                     ("encoder", OneHotEncoder(handle_unknown="ignore"))])
     preprocessor = ColumnTransformer(transformers=[("num_cols_preproc", num_cols_pipe, num_cols),
