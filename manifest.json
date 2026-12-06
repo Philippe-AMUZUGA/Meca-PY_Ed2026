@@ -271,7 +271,7 @@
       "versions": {
         "python": "3.12.0"
       },
-      "sha256": "5f637b410c6f9db072dfee5aadee8e435d877f0b194fe910a1dee4e9a5fff87e",
+      "sha256": "aa67a89e504bcff6bce8d779ca403b78e5bd190d0095fec5538e8c7db8f32cc3",
       "duree_s": 0.2,
       "statut": "admis"
     },
@@ -818,7 +818,7 @@
         "python": "3.12.0",
         "scipy": "1.18.0"
       },
-      "sha256": "8f420eddd8a1cfd00f8ac1052e6992bc8cce850f59f2d997e546410be9d5149f",
+      "sha256": "7376940d4bfb952e1bb4aac9c93866925d9cf3d0f32a7eb83a24eb6b1346a0a3",
       "duree_s": 0.7,
       "statut": "admis"
     },
@@ -1124,8 +1124,8 @@
         "pandas": "3.0.5",
         "python": "3.12.0"
       },
-      "sha256": "f59dedd92320794eeecd7c19c1668966131886df167a5e6ceb13bd22475ed470",
-      "duree_s": 6.4,
+      "sha256": "661ea17db28aef1df46e309067628db9189a961e02af7b9232651e8c527644a6",
+      "duree_s": 6.5,
       "statut": "admis"
     },
     {
@@ -1177,7 +1177,7 @@
     {
       "id": "meca",
       "fichier": "outils/meca.py",
-      "sha256": "e9b89fb483f100a67afb027956fe5b1bd69423f92971f1fd7c160cb5800dda19",
+      "sha256": "47991f03e44d8b735e5cd0cb60915123c91e9e5600d95745a517e9232a462942",
       "licence": "MIT",
       "tests": "outils/tests/test_meca.py",
       "cas_verts": 20,

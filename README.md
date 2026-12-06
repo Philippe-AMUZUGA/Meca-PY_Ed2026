@@ -20,7 +20,7 @@ Aucun prérequis en programmation. Pour la suite, le livre Méca-IA (machine lea
 - Les modules du livre, `meca.py`, `meca_donnees.py` et `meca_style.py` (le style des figures), dans `outils/`, avec leurs tests dans `outils/tests/`.
 - Les scripts qui fabriquent les jeux simulés `Qualite_soudure` et `Suivi_Production_Machines` (graine 42), dans `generateurs/` : `python generateurs/generer_qualite_soudure.py verifier donnees` (et `generateurs/generer_suivi_production_machines.py verifier donnees`) régénère le jeu, le compare au classeur et contrôle ses propriétés.
 - [`requirements.txt`](requirements.txt) : les bibliothèques et leurs versions.
-- [`journal_rejeu.txt`](journal_rejeu.txt) : le journal, daté et accompagné des versions des bibliothèques, du rejeu des blocs de code du livre contre ce dépôt ; [`rejeu_blocs_codes.py`](rejeu_blocs_codes.py), le script qui le produit, relit les blocs dans les sources LaTeX du livre, dont le dossier se donne dans la variable `MECAPY_LIVRE`.
+- [`journal_rejeu.txt`](journal_rejeu.txt) : le journal, daté et accompagné des versions des bibliothèques, de la réexécution des blocs de code du livre contre ce dépôt ; [`rejeu_blocs_codes.py`](rejeu_blocs_codes.py), le script qui le produit, relit les blocs dans les sources LaTeX du livre, dont le dossier se donne dans la variable `MECAPY_LIVRE`.
 - `manifest.json` : la liste complète des notebooks, des jeux et des modules, d'où sont tirés les tableaux ci-dessous.
 
 ## Parcours en une semaine

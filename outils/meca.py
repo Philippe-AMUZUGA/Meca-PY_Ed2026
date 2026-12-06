@@ -63,8 +63,8 @@ def kt_trou(d_mm, W_mm):
 
     Formule de Heywood : Kt = 2 + (1 - d/W)**3, rapportée à la contrainte nette F / ((W - d) e).
     Source : R. B. Heywood, Designing by Photoelasticity, Chapman and Hall, 1952 ; formule reprise
-    par W. D. Pilkey et D. F. Pilkey, Peterson's Stress Concentration Factors, Wiley, et par
-    Roark's Formulas for Stress and Strain, McGraw-Hill. Domaine : 0 < d/W < 1.
+    par W. D. Pilkey et D. F. Pilkey, Peterson's Stress Concentration Factors, Wiley.
+    Domaine : 0 < d/W < 1.
 
     >>> round(kt_trou(10.0, 50.0), 3)
     2.512
