@@ -21,7 +21,7 @@ journal journal_rejeu.txt qu'il produit. Le journal s'écrit à côté du script
 Python et des bibliothèques de requirements.txt, écarts, bilan et code de retour. Depuis la racine du dépôt cloné :
     MECAPY_LIVRE=<dossier des sources du livre> python rejeu_blocs_codes.py
 
-Usage : python rejeu_blocs_codes.py [numéros de chapitres, par exemple 9 18 19]   (sans argument : les dix-neuf chapitres)
+Usage : python rejeu_blocs_codes.py [numéros de chapitres, par exemple 9 18 19]   (sans argument : les vingt chapitres)
 Un numéro 17 ou 18 rejoue les deux chapitres ensemble, à la place du premier des deux cités.
 Code de retour : 0 si toutes les sorties concordent, 1 sinon (une ligne « DÉFAUT : ... » par écart).
 """
@@ -108,7 +108,8 @@ def rejouer(numeros):
 def _rejouer(numeros, espace):
     n_code, defauts = 0, []
     for numero in numeros:
-        chemin = LIVRE / ("Chapitre_PremiersPas.tex" if numero == 1 else "Chapitre%02d.tex" % numero)
+        nom = {1: "Chapitre_PremiersPas.tex", 19: "Chapitre_oca.tex"}.get(numero, "Chapitre%02d.tex" % numero)
+        chemin = LIVRE / nom
         texte = developper(chemin.read_text(encoding="utf-8"))
         tampon, exceptions = [], []
         for m in RX.finditer(texte):
@@ -144,7 +145,7 @@ def ecrire_journal(depot, numeros, defauts, total, code):
     noms = [l.split("==")[0].strip() for l in exigences.read_text(encoding="utf-8").splitlines()
             if "==" in l and not l.lstrip().startswith("#")] if exigences.is_file() else []
     lance = ("sur les chapitres " + " ".join(map(str, numeros)) if numeros else
-             "sans argument (les dix-neuf chapitres, fiches de fonction et études développées à leur place)")
+             "sans argument (les vingt chapitres, fiches de fonction et études développées à leur place)")
     lignes = ["Journal du rejeu des blocs de code du livre",
               "Date du rejeu : %s" % datetime.date.today().isoformat(),
               "Script : %s, rangé à la racine du dépôt et dans les sources du livre (dossier PROD), lancé %s"
@@ -168,7 +169,7 @@ def main():
             else:
                 groupes.append([n])
     else:
-        groupes = [[n] for n in range(1, 20) if n not in (17, 18)] + [[17, 18]]
+        groupes = [[n] for n in range(1, 21) if n not in (17, 18)] + [[17, 18]]
     depot = trouver_depot()
     travail = Path(tempfile.mkdtemp(prefix="rejeu_depot_"))
     shutil.copytree(depot / JEUX, travail / JEUX)

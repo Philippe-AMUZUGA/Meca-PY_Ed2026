@@ -165,6 +165,23 @@
       "origine_publique": "AI4I 2020 Predictive Maintenance Dataset (Matzka, 2020), UCI Machine Learning Repository, doi:10.24432/C5HS5C",
       "licence_origine": "CC BY 4.0",
       "transformation": "Les cinq modes de défaillance d'origine (TWF, HDF, PWF, OSF, RNF) sont renommés et indexés sur le même horodatage que AI4I_maintenance."
+    },
+    {
+      "id": "Zones_Critiques",
+      "fichier": "donnees/MecaPy-Zones_Critiques.xlsx",
+      "sha256": "189cae7bd9701464b9a264c039faab307b0c0689128cbe80464e9d38b3b38095",
+      "octets": 135649,
+      "lignes": 1500,
+      "colonnes": 13,
+      "feuilles": [
+        "cas_de_charge"
+      ],
+      "cible": "les six contraintes locales `Soudure`, `Congé`, `Perçage`, `Gousset`, `Semelle` et `Platine` (MPa)",
+      "type_probleme": "classement ordinal et formule enveloppe",
+      "unites": "efforts en kN, dimensions en mm, contraintes en MPa",
+      "origine_publique": "jeu simulé, deux campagnes de charge d'un support mécano-soudé (graine 42), sans jeu public d'origine",
+      "licence_origine": "sans objet, jeu simulé",
+      "transformation": "Six contraintes calculées par lois de substitution en MPa. La référence nominale sigma_ref combine traction, flexion et cisaillement sur la fibre extrême d'une section rectangulaire. La commande `python generateurs/generer_zones_critiques.py verifier donnees` contrôle les valeurs cellule par cellule."
     }
   ],
   "elements": [],
@@ -1056,6 +1073,48 @@
       "partie": 5,
       "titre_partie": "Des données au modèle",
       "section": 1,
+      "titre_section": "Trouver les zones dominantes",
+      "mode": "resultats_attendus",
+      "jeux": [
+        {
+          "id": "Zones_Critiques",
+          "sha256": "189cae7bd9701464b9a264c039faab307b0c0689128cbe80464e9d38b3b38095"
+        }
+      ],
+      "sujet": "python/P19/P19-1_Zones_Critiques.ipynb",
+      "corrige": "python/P19/P19-1_Zones_Critiques_CORRIGE.ipynb",
+      "controles": [
+        "19.1",
+        "19.2",
+        "19.3",
+        "19.4"
+      ],
+      "resultats": {
+        "cellules": 11,
+        "lignes": 80,
+        "sha256": "1224ccc984068d77c4117128e71d535ea16adba6b51ef3e10e31625c75de9277"
+      },
+      "tolerance": {
+        "relative": 1e-09,
+        "absolue": 1e-12
+      },
+      "versions": {
+        "numpy": "2.4.6",
+        "openpyxl": "3.1.5",
+        "pandas": "3.0.5",
+        "python": "3.12.0"
+      },
+      "sha256": "a15000adde391c7559cc9d7883d69be3e8a9548e3134151c7ac5c91eb27ca4fc",
+      "duree_s": 1.3,
+      "statut": "admis"
+    },
+    {
+      "id": "P20-1",
+      "ouvrage": "python",
+      "chapitre": 20,
+      "partie": 5,
+      "titre_partie": "Des données au modèle",
+      "section": 1,
       "titre_section": "Du script au premier modèle",
       "mode": "resultats_attendus",
       "jeux": [
@@ -1084,21 +1143,21 @@
           "sha256": "4d38f19eda82408f1d9d8b540e02d7d4d8ed77c9dfd00b77282633064c1f13e7"
         }
       ],
-      "sujet": "python/P19/P19-1_Outil_Modele.ipynb",
-      "corrige": "python/P19/P19-1_Outil_Modele_CORRIGE.ipynb",
+      "sujet": "python/P20/P20-1_Outil_Modele.ipynb",
+      "corrige": "python/P20/P20-1_Outil_Modele_CORRIGE.ipynb",
       "controles": [
-        "19.1",
-        "19.2",
-        "19.3",
-        "19.4",
-        "19.5",
-        "19.6",
-        "19.7"
+        "20.1",
+        "20.2",
+        "20.3",
+        "20.4",
+        "20.5",
+        "20.6",
+        "20.7"
       ],
       "resultats": {
         "cellules": 22,
         "lignes": 67,
-        "sha256": "198e6d61788a5d5e8aa2bbfdacad7a135c7997a228f36ebf35e2eb4847a94ffc"
+        "sha256": "fb33feea0edcd1b762aec262de433c7c970af56ee354133bfe746250acbdb081"
       },
       "tolerance": {
         "relative": 1e-09,
@@ -1122,16 +1181,16 @@
       "versions": {
         "numpy": "2.4.6",
         "pandas": "3.0.5",
-        "python": "3.12.0"
+        "python": "3.12"
       },
-      "sha256": "661ea17db28aef1df46e309067628db9189a961e02af7b9232651e8c527644a6",
+      "sha256": "f961116e0544a8535de4795b63e015d5cdb9541128eb15595ab3335c6bb4174a",
       "duree_s": 6.5,
       "statut": "admis"
     },
     {
-      "id": "P19-2",
+      "id": "P20-2",
       "ouvrage": "python",
-      "chapitre": 19,
+      "chapitre": 20,
       "partie": 5,
       "titre_partie": "Des données au modèle",
       "section": 2,
@@ -1143,8 +1202,8 @@
           "sha256": "5c3f5f707868330a2bae659f381cc7ccf90f38ed5bca91baade470990b8f49c6"
         }
       ],
-      "sujet": "python/P19/P19-2_Etude_Projet.ipynb",
-      "corrige": "python/P19/P19-2_Etude_Projet_CORRIGE.ipynb",
+      "sujet": "python/P20/P20-2_Etude_Projet.ipynb",
+      "corrige": "python/P20/P20-2_Etude_Projet_CORRIGE.ipynb",
       "controles": [
         "1",
         "2",
@@ -1155,7 +1214,7 @@
       "resultats": {
         "cellules": 8,
         "lignes": 34,
-        "sha256": "e6ce14af07016d616e3a5dc9e86055b08438fe442ff61c3f59e5a36d3741ba0e"
+        "sha256": "95de7c9c17378af72a4193af0d0e8dfdf363073be5f54eeb8427806794e5608d"
       },
       "tolerance": {
         "relative": 1e-09,
@@ -1164,10 +1223,10 @@
       "versions": {
         "numpy": "2.4.6",
         "pandas": "3.0.5",
-        "python": "3.12.0",
+        "python": "3.12",
         "scikit-learn": "1.9.0"
       },
-      "sha256": "f41f6140a192bd4784a1fb428ac341ea5351aeb33ae2b1bddb0afb90dc1b81d6",
+      "sha256": "589c0f0d2c8ffff923272ae87e2ba13a5f54cc460bc214820e5a3c3a8b250fd8",
       "duree_s": 3.1,
       "statut": "admis"
     }
@@ -1232,6 +1291,23 @@
       "briques": [],
       "type": "module",
       "jeux_testes": []
+    },
+    {
+      "id": "oca_mini",
+      "fichier": "outils/oca_mini.py",
+      "sha256": "e1cbcf9173b09e801370b6c5018683f4a4e0772dc8b28b8a384ab9c3d033f9b1",
+      "licence": "MIT",
+      "tests": "outils/tests/test_oca_mini.py",
+      "cas_verts": 12,
+      "dependances": [
+        "numpy",
+        "pandas"
+      ],
+      "briques": [],
+      "type": "module",
+      "jeux_testes": [
+        "Zones_Critiques"
+      ]
     }
   ]
 }

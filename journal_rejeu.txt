@@ -1,7 +1,7 @@
 Journal du rejeu des blocs de code du livre
-Date du rejeu : 2026-12-06
-Script : rejeu_blocs_codes.py, rangé à la racine du dépôt et dans les sources du livre (dossier PROD), lancé sans argument (les dix-neuf chapitres, fiches de fonction et études développées à leur place)
-Dépôt rejoué : dossier Meca-PY_Ed2026 (classeurs donnees/, outils/meca.py), copie jetable en dossier temporaire
+Date du rejeu : 2026-12-09
+Script : rejeu_blocs_codes.py, rangé à la racine du dépôt et dans les sources du livre (dossier PROD), lancé sans argument (les vingt chapitres, fiches de fonction et études développées à leur place)
+Dépôt rejoué : dossier output_05 (classeurs donnees/, outils/meca.py), copie jetable en dossier temporaire
 
 Environnement : Python 3.12.0
 numpy 2.4.6
@@ -15,5 +15,5 @@ seaborn 0.13.2
 sympy 1.14.0
 
 Résultat :
-493 blocs de code rejoués, 0 écart(s)
+505 blocs de code rejoués, 0 écart(s)
 Code de retour : 0

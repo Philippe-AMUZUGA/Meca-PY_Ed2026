@@ -6,7 +6,7 @@ Dossier des jeux de données du dépôt `Meca-PY_Ed2026` (Méca-Py).
 
 ## Format
 
-Un jeu est un classeur Excel `MecaIA-<identifiant>.xlsx` : une table, une ligne d'en-têtes (noms de colonnes), une ligne par observation. Les notebooks de ce dépôt ne lisent que les jeux de ce dossier, sans jamais le modifier ; un fichier de ce dossier ne se retouche pas, il se copie.
+Un jeu est un classeur Excel `MecaIA-<identifiant>.xlsx` (seul `Zones_Critiques`, du chapitre 19, s'appelle `MecaPy-Zones_Critiques.xlsx`) : une table, une ligne d'en-têtes (noms de colonnes), une ligne par observation. Les notebooks de ce dépôt ne lisent que les jeux de ce dossier, sans jamais le modifier ; un fichier de ce dossier ne se retouche pas, il se copie.
 
 ```
 import pandas as pd
@@ -15,7 +15,7 @@ df = pd.read_excel("donnees/MecaIA-<identifiant>.xlsx")
 
 ## Sur Colab
 
-Un notebook ouvert seul dans Colab ne voit pas ce dossier. Sa première cellule récupère dans le dépôt public les jeux qu'il lit ; sinon, ouvrez le panneau des fichiers de Colab, créez un dossier `donnees` à la racine de l'espace de travail et téléversez-y les classeurs utiles. La cellule « Préparation du dépôt (Colab) » de chaque notebook vérifie leur présence et liste ce qui manque. Voir la section « Dans Colab » du [`README`](../README.md).
+Un notebook ouvert seul dans Colab ne voit pas ce dossier. Sa première cellule récupère dans le dépôt public les jeux qu'il lit ; sinon, ouvrez le panneau des fichiers de Colab, créez un dossier `donnees` à la racine de l'espace de travail et téléversez-y les classeurs utiles. La cellule « Préparation du dépôt (Colab) » de chaque notebook vérifie leur présence et liste ce qui manque. Pour le chapitre 19, téléversez aussi `oca_mini.py` à côté du classeur. Voir la section « Dans Colab » du [`README`](../README.md).
 
 ## Où trouver le reste
 

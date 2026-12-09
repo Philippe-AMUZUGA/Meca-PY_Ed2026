@@ -15,17 +15,18 @@ Aucun prérequis en programmation. Pour la suite, le livre Méca-IA (machine lea
 
 ## Ce que vous y trouvez
 
-- Les notebooks des chapitres 1 à 19, dans `python/`, un dossier par chapitre (`python/P<chapitre>/`) : un sujet et un corrigé pour chaque exercice ou étude. Chaque notebook de chapitre rejoue aussi les appels des fiches de fonction de ce chapitre, et ceux des chapitres 5 et 17 les figures du livre.
+- Les notebooks des chapitres 1 à 20, dans `python/`, un dossier par chapitre (`python/P<chapitre>/`) : un sujet et un corrigé pour chaque exercice ou étude. Chaque notebook de chapitre rejoue aussi les appels des fiches de fonction de ce chapitre, et ceux des chapitres 5 et 17 les figures du livre.
 - Les jeux de données lus par ces notebooks, au format Excel, dans `donnees/`, présentés dans [`donnees/LISEZMOI.md`](donnees/LISEZMOI.md).
-- Les modules du livre, `meca.py`, `meca_donnees.py` et `meca_style.py` (le style des figures), dans `outils/`, avec leurs tests dans `outils/tests/`.
+- Les modules du livre, `meca.py`, `meca_donnees.py`, `meca_style.py` (le style des figures) et `oca_mini.py` (le classement des zones du chapitre 19), dans `outils/`, avec leurs tests dans `outils/tests/`.
 - Les scripts qui fabriquent les jeux simulés `Qualite_soudure` et `Suivi_Production_Machines` (graine 42), dans `generateurs/` : `python generateurs/generer_qualite_soudure.py verifier donnees` (et `generateurs/generer_suivi_production_machines.py verifier donnees`) régénère le jeu, le compare au classeur et contrôle ses propriétés.
+- Le jeu `Zones_Critiques` se vérifie avec `python generateurs/generer_zones_critiques.py verifier donnees`.
 - [`requirements.txt`](requirements.txt) : les bibliothèques et leurs versions.
 - [`journal_rejeu.txt`](journal_rejeu.txt) : le journal, daté et accompagné des versions des bibliothèques, de la réexécution des blocs de code du livre contre ce dépôt ; [`rejeu_blocs_codes.py`](rejeu_blocs_codes.py), le script qui le produit, relit les blocs dans les sources LaTeX du livre, dont le dossier se donne dans la variable `MECAPY_LIVRE`.
 - `manifest.json` : la liste complète des notebooks, des jeux et des modules, d'où sont tirés les tableaux ci-dessous.
 
 ## Parcours en une semaine
 
-Le livre propose de lire les dix-neuf chapitres en sept journées, dans l'ordre, à raison de deux ou trois chapitres par jour. Les notebooks suivent le même parcours :
+Le livre propose de lire les vingt chapitres en sept journées, dans l'ordre, à raison de deux ou trois chapitres par jour. Les notebooks suivent le même parcours :
 
 | Journée | Chapitres | Au programme |
 |---|---|---|
@@ -35,9 +36,9 @@ Le livre propose de lire les dix-neuf chapitres en sept journées, dans l'ordre,
 | 4 | 10 à 12 | Calcul symbolique, systèmes linéaires et modes, équations et optimisation |
 | 5 | 13 à 15 | Intégration et équations différentielles, interpolation d'abaques, dispersion et statistique |
 | 6 | 16 et 17 | Filtrage et spectres (étude IV : deux masses), exploration des données |
-| 7 | 18 et 19 | Préparation des données, du script au premier modèle (étude V : suivi de production) |
+| 7 | 18 à 20 | Préparation des données, classement des zones, du script au premier modèle (étude V : suivi de production) |
 
-Un lecteur qui programme déjà peut survoler le chapitre 1. Les chapitres 17 à 19 préparent le livre Méca-IA : on les lit après les précédents. Les durées de chaque journée sont données dans la section « Parcours » de l'avant-propos du livre.
+Un lecteur qui programme déjà peut survoler le chapitre 1. Les chapitres 17 à 20 préparent le livre Méca-IA : on les lit après les précédents. Les durées de chaque journée sont données dans la section « Parcours » de l'avant-propos du livre.
 
 ## Installer et lancer
 
@@ -54,7 +55,7 @@ jupyter lab
 
 Sous Linux ou macOS, la quatrième ligne devient `source .venv/bin/activate`. L'environnement virtuel est facultatif ; les versions de [`requirements.txt`](requirements.txt) sont celles avec lesquelles les corrigés ont été exécutés.
 
-Chaque notebook lit ses jeux dans le dossier `donnees/` de la racine, par un chemin relatif résolu dans sa première cellule de code. Les blocs de code des chapitres 5, 17 et 19 du livre importent les modules du dossier `outils/` : ils se lancent depuis le dépôt cloné, après avoir ajouté `outils/` à la liste des dossiers où Python cherche un module, comme le décrivent ces chapitres, puis `import meca_style as ms` ou `import meca`.
+Chaque notebook lit ses jeux dans le dossier `donnees/` de la racine, par un chemin relatif résolu dans sa première cellule de code. Les blocs de code des chapitres 5, 17, 19 et 20 du livre importent les modules du dossier `outils/` : ils se lancent depuis le dépôt cloné, après avoir ajouté `outils/` à la liste des dossiers où Python cherche un module, comme le décrivent ces chapitres, puis `import meca_style as ms`, `import meca` ou `from oca_mini import dominance`.
 
 ## Dans Colab
 
@@ -65,7 +66,7 @@ Un notebook ouvert seul ne trouve ni les jeux ni les modules du dépôt. Deux ce
 - la première cellule de code, pour les notebooks qui lisent des jeux, récupère ces jeux dans le dépôt public ; c'est la seule cellule qui accède au réseau ;
 - la cellule « Préparation du dépôt (Colab) » ne télécharge rien : elle cherche `donnees/` et `outils/`, ajoute `outils/` au chemin de recherche de Python et, sur Colab, liste ce qu'il faut téléverser. Pour le faire, ouvrir le panneau des fichiers de Colab, créer les dossiers `donnees` et `outils` à la racine de l'espace de travail et y téléverser les classeurs et les modules cités.
 
-Les notebooks des chapitres 5 et 19 embarquent le texte du module qu'ils importent et l'écrivent dans un dossier temporaire ; ceux des chapitres 17 et 18 reprennent le code des fonctions du module qu'ils emploient. Tous se lancent donc aussi hors du dépôt cloné.
+Les notebooks des chapitres 5 et 20 embarquent le texte du module qu'ils importent et l'écrivent dans un dossier temporaire ; ceux des chapitres 17, 18 et 19 reprennent le code des fonctions du module qu'ils emploient.
 
 ## Correspondance chapitre, notebook, jeu
 
@@ -97,24 +98,26 @@ Chaque notebook se juge sur des résultats attendus : le corrigé s'exécute deu
 | P16-2 | IV | 16, 2 | Étude IV : système à deux masses | aucun | 5 | [sujet](python/P16/P16-2_Etude_DeuxMasses.ipynb) [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/philippe-amuzuga/Meca-PY_Ed2026/blob/v2026.1/python/P16/P16-2_Etude_DeuxMasses.ipynb) | [corrigé](python/P16/P16-2_Etude_DeuxMasses_CORRIGE.ipynb) [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/philippe-amuzuga/Meca-PY_Ed2026/blob/v2026.1/python/P16/P16-2_Etude_DeuxMasses_CORRIGE.ipynb) |
 | P17-1 | V | 17, 1 | Analyse exploratoire des données | [Suivi_Production_Machines](donnees/MecaIA-Suivi_Production_Machines.xlsx), [Surveillance_Vibratoire](donnees/MecaIA-Surveillance_Vibratoire.xlsx), [TimeSeries_RUL](donnees/MecaIA-TimeSeries_RUL.xlsx) | 5 | [sujet](python/P17/P17-1_EDA.ipynb) [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/philippe-amuzuga/Meca-PY_Ed2026/blob/v2026.1/python/P17/P17-1_EDA.ipynb) | [corrigé](python/P17/P17-1_EDA_CORRIGE.ipynb) [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/philippe-amuzuga/Meca-PY_Ed2026/blob/v2026.1/python/P17/P17-1_EDA_CORRIGE.ipynb) |
 | P18-1 | V | 18, 1 | Préparer les données sans fuite | [Qualite_soudure](donnees/MecaIA-Qualite_soudure.xlsx), [Suivi_Production_Machines](donnees/MecaIA-Suivi_Production_Machines.xlsx), [Surveillance_Vibratoire](donnees/MecaIA-Surveillance_Vibratoire.xlsx) | 5 | [sujet](python/P18/P18-1_ENNISE.ipynb) [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/philippe-amuzuga/Meca-PY_Ed2026/blob/v2026.1/python/P18/P18-1_ENNISE.ipynb) | [corrigé](python/P18/P18-1_ENNISE_CORRIGE.ipynb) [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/philippe-amuzuga/Meca-PY_Ed2026/blob/v2026.1/python/P18/P18-1_ENNISE_CORRIGE.ipynb) |
-| P19-1 | V | 19, 1 | Du script au premier modèle | [Plaque_Trouee_FEA](donnees/MecaIA-Plaque_Trouee_FEA.xlsx), [RUL](donnees/MecaIA-RUL.xlsx), [Suivi_Production_Machines](donnees/MecaIA-Suivi_Production_Machines.xlsx), [Surveillance_Vibratoire](donnees/MecaIA-Surveillance_Vibratoire.xlsx), [TimeSeries_RUL](donnees/MecaIA-TimeSeries_RUL.xlsx), [Traitement_Acier](donnees/MecaIA-Traitement_Acier.xlsx) | 7 | [sujet](python/P19/P19-1_Outil_Modele.ipynb) [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/philippe-amuzuga/Meca-PY_Ed2026/blob/v2026.1/python/P19/P19-1_Outil_Modele.ipynb) | [corrigé](python/P19/P19-1_Outil_Modele_CORRIGE.ipynb) [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/philippe-amuzuga/Meca-PY_Ed2026/blob/v2026.1/python/P19/P19-1_Outil_Modele_CORRIGE.ipynb) |
-| P19-2 | V | 19, 2 | Étude V : suivi de production | [Suivi_Production_Machines](donnees/MecaIA-Suivi_Production_Machines.xlsx) | 5 | [sujet](python/P19/P19-2_Etude_Projet.ipynb) [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/philippe-amuzuga/Meca-PY_Ed2026/blob/v2026.1/python/P19/P19-2_Etude_Projet.ipynb) | [corrigé](python/P19/P19-2_Etude_Projet_CORRIGE.ipynb) [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/philippe-amuzuga/Meca-PY_Ed2026/blob/v2026.1/python/P19/P19-2_Etude_Projet_CORRIGE.ipynb) |
+| P19-1 | V | 19, 1 | Trouver les zones dominantes | [Zones_Critiques](donnees/MecaPy-Zones_Critiques.xlsx) | 4 | [sujet](python/P19/P19-1_Zones_Critiques.ipynb) [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/philippe-amuzuga/Meca-PY_Ed2026/blob/v2026.1/python/P19/P19-1_Zones_Critiques.ipynb) | [corrigé](python/P19/P19-1_Zones_Critiques_CORRIGE.ipynb) [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/philippe-amuzuga/Meca-PY_Ed2026/blob/v2026.1/python/P19/P19-1_Zones_Critiques_CORRIGE.ipynb) |
+| P20-1 | V | 20, 1 | Du script au premier modèle | [Plaque_Trouee_FEA](donnees/MecaIA-Plaque_Trouee_FEA.xlsx), [RUL](donnees/MecaIA-RUL.xlsx), [Suivi_Production_Machines](donnees/MecaIA-Suivi_Production_Machines.xlsx), [Surveillance_Vibratoire](donnees/MecaIA-Surveillance_Vibratoire.xlsx), [TimeSeries_RUL](donnees/MecaIA-TimeSeries_RUL.xlsx), [Traitement_Acier](donnees/MecaIA-Traitement_Acier.xlsx) | 7 | [sujet](python/P20/P20-1_Outil_Modele.ipynb) [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/philippe-amuzuga/Meca-PY_Ed2026/blob/v2026.1/python/P20/P20-1_Outil_Modele.ipynb) | [corrigé](python/P20/P20-1_Outil_Modele_CORRIGE.ipynb) [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/philippe-amuzuga/Meca-PY_Ed2026/blob/v2026.1/python/P20/P20-1_Outil_Modele_CORRIGE.ipynb) |
+| P20-2 | V | 20, 2 | Étude V : suivi de production | [Suivi_Production_Machines](donnees/MecaIA-Suivi_Production_Machines.xlsx) | 5 | [sujet](python/P20/P20-2_Etude_Projet.ipynb) [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/philippe-amuzuga/Meca-PY_Ed2026/blob/v2026.1/python/P20/P20-2_Etude_Projet.ipynb) | [corrigé](python/P20/P20-2_Etude_Projet_CORRIGE.ipynb) [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/philippe-amuzuga/Meca-PY_Ed2026/blob/v2026.1/python/P20/P20-2_Etude_Projet_CORRIGE.ipynb) |
 
-Défi du livre, P19-1 : le modèle est noté sur une base de test fixée (méthode `aleatoire`, proportion 0,25, graine 42, empreinte dans `manifest.json`). Métrique `r2`, à maximiser, score à battre 0,358.
+Défi du livre, P20-1 : le modèle est noté sur une base de test fixée (méthode `aleatoire`, proportion 0,25, graine 42, empreinte dans `manifest.json`). Métrique `r2`, à maximiser, score à battre 0,358.
 
 ## Jeux de données
 
 | Jeu | Problème | Cible | Lignes × colonnes | Taille | Origine publique | Licence d'origine | Exercices |
 |---|---|---|---|---|---|---|---|
-| [Traitement_Acier](donnees/MecaIA-Traitement_Acier.xlsx) | régression | `resistance_traction_MPa` (MPa) | 150 × 6 | 9 ko | jeu public transformé : Iris (Fisher, 1936), UCI Machine Learning Repository, doi:10.24432/C56C76 | CC BY 4.0 | P19-1 |
-| [Plaque_Trouee_FEA](donnees/MecaIA-Plaque_Trouee_FEA.xlsx) | régression, substitut de calcul par éléments finis | `Disp/mm` (déplacement maximal, mm) | 100 × 12 | 12 ko | jeu simulé, cent calculs par éléments finis d'une plaque de 400 × 200 × 20 mm à trou centré, diamètre de 10 à 110 mm, traction de 1 000 N | sans objet, jeu simulé | P19-1 |
+| [Traitement_Acier](donnees/MecaIA-Traitement_Acier.xlsx) | régression | `resistance_traction_MPa` (MPa) | 150 × 6 | 9 ko | jeu public transformé : Iris (Fisher, 1936), UCI Machine Learning Repository, doi:10.24432/C56C76 | CC BY 4.0 | P20-1 |
+| [Plaque_Trouee_FEA](donnees/MecaIA-Plaque_Trouee_FEA.xlsx) | régression, substitut de calcul par éléments finis | `Disp/mm` (déplacement maximal, mm) | 100 × 12 | 12 ko | jeu simulé, cent calculs par éléments finis d'une plaque de 400 × 200 × 20 mm à trou centré, diamètre de 10 à 110 mm, traction de 1 000 N | sans objet, jeu simulé | P20-1 |
 | [Qualite_soudure](donnees/MecaIA-Qualite_soudure.xlsx) | classification binaire | `qualite_soudure` (conforme, non-conforme) | 900 × 19 | 65 ko | jeu simulé, simulation de 900 soudures d'une campagne d'essais par le script generateurs/generer_qualite_soudure.py (graine 42), sans jeu public d'origine | sans objet, jeu simulé | P18-1 |
-| [Suivi_Production_Machines](donnees/MecaIA-Suivi_Production_Machines.xlsx) | classification multiclasse, préparation des données (valeurs manquantes), régression de l’indice de santé | `etat_sante_machine` (RAS, Degradation_legere, Degradation_severe, Panne_imminente) | 20000 × 14 | 1,19 Mo | jeu simulé, simulation de 20 000 machines de production par le script generateurs/generer_suivi_production_machines.py (graine 42), sans jeu public d’origine | sans objet, jeu simulé | P07-1, P09-2, P17-1, P18-1, P19-1, P19-2 |
-| [Surveillance_Vibratoire](donnees/MecaIA-Surveillance_Vibratoire.xlsx) | régression et classification, sélection de variables | `duree_vie_restante_RUL_h` (h) en régression, alarme_criticite (0 ou 1) en classification | 150 × 25 | 23 ko | jeu public transformé : Iris (Fisher, 1936), UCI Machine Learning Repository, doi:10.24432/C56C76 | CC BY 4.0 | P17-1, P18-1, P19-1 |
-| [RUL](donnees/MecaIA-RUL.xlsx) | régression | `RUL_jours` (jours) | 240 × 6 | 14 ko | jeu public transformé : Auto MPG (Quinlan, 1993), UCI Machine Learning Repository, doi:10.24432/C5859H | CC BY 4.0 | P07-1, P08-1, P15-1, P19-1 |
-| [TimeSeries_RUL](donnees/MecaIA-TimeSeries_RUL.xlsx) | séries temporelles, régression par machine (100 unités) | `Duree_Vie_Restante_Cycles` (cycles) | 18855 × 10 | 2,02 Mo | jeu simulé, simulation de 100 machines suivies cycle par cycle jusqu'à la défaillance | sans objet, jeu simulé | P08-1, P15-1, P17-1, P19-1 |
+| [Suivi_Production_Machines](donnees/MecaIA-Suivi_Production_Machines.xlsx) | classification multiclasse, préparation des données (valeurs manquantes), régression de l’indice de santé | `etat_sante_machine` (RAS, Degradation_legere, Degradation_severe, Panne_imminente) | 20000 × 14 | 1,19 Mo | jeu simulé, simulation de 20 000 machines de production par le script generateurs/generer_suivi_production_machines.py (graine 42), sans jeu public d’origine | sans objet, jeu simulé | P07-1, P09-2, P17-1, P18-1, P20-1, P20-2 |
+| [Surveillance_Vibratoire](donnees/MecaIA-Surveillance_Vibratoire.xlsx) | régression et classification, sélection de variables | `duree_vie_restante_RUL_h` (h) en régression, alarme_criticite (0 ou 1) en classification | 150 × 25 | 23 ko | jeu public transformé : Iris (Fisher, 1936), UCI Machine Learning Repository, doi:10.24432/C56C76 | CC BY 4.0 | P17-1, P18-1, P20-1 |
+| [RUL](donnees/MecaIA-RUL.xlsx) | régression | `RUL_jours` (jours) | 240 × 6 | 14 ko | jeu public transformé : Auto MPG (Quinlan, 1993), UCI Machine Learning Repository, doi:10.24432/C5859H | CC BY 4.0 | P07-1, P08-1, P15-1, P20-1 |
+| [TimeSeries_RUL](donnees/MecaIA-TimeSeries_RUL.xlsx) | séries temporelles, régression par machine (100 unités) | `Duree_Vie_Restante_Cycles` (cycles) | 18855 × 10 | 2,02 Mo | jeu simulé, simulation de 100 machines suivies cycle par cycle jusqu'à la défaillance | sans objet, jeu simulé | P08-1, P15-1, P17-1, P20-1 |
 | [AI4I_maintenance](donnees/MecaIA-AI4I_maintenance.xlsx) | classification binaire déséquilibrée sur série temporelle | `Panne` (0 ou 1, 339 sur 10 000) | 10000 × 9 | 639 ko | jeu public transformé : AI4I 2020 Predictive Maintenance Dataset (Matzka, 2020), UCI Machine Learning Repository, doi:10.24432/C5HS5C | CC BY 4.0 | P07-1, P08-1, P09-1, P09-2 |
 | [AI4I_maintenance_TypePanne](donnees/MecaIA-AI4I_maintenance_TypePanne.xlsx) | classification multi-étiquette, fusion temporelle avec AI4I_maintenance | `Panne` et cinq modes de défaillance (outil, hydraulique, puissance, surcharge, alimentation), 0 ou 1 | 10000 × 7 | 284 ko | jeu public transformé : AI4I 2020 Predictive Maintenance Dataset (Matzka, 2020), UCI Machine Learning Repository, doi:10.24432/C5HS5C | CC BY 4.0 | P07-1, P08-1, P09-1 |
+| [Zones_Critiques](donnees/MecaPy-Zones_Critiques.xlsx) | classement ordinal et formule enveloppe | les six contraintes locales `Soudure`, `Congé`, `Perçage`, `Gousset`, `Semelle` et `Platine` (MPa) | 1500 × 13 | 136 ko | jeu simulé, deux campagnes de charge d'un support mécano-soudé (graine 42), sans jeu public d'origine | sans objet, jeu simulé | P19-1 |
 
 ## Modules du livre Python
 
@@ -131,6 +134,7 @@ import meca
 | `meca` | [`outils/meca.py`](outils/meca.py) | matplotlib, numpy, pandas, scikit-learn | [Plaque_Trouee_FEA](donnees/MecaIA-Plaque_Trouee_FEA.xlsx), [RUL](donnees/MecaIA-RUL.xlsx), [Suivi_Production_Machines](donnees/MecaIA-Suivi_Production_Machines.xlsx) | 20 |
 | `meca_donnees` | [`outils/meca_donnees.py`](outils/meca_donnees.py) | matplotlib, numpy, pandas, scikit-learn, scipy, seaborn | [RUL](donnees/MecaIA-RUL.xlsx) | 7 |
 | `meca_style` | [`outils/meca_style.py`](outils/meca_style.py) | matplotlib, numpy, pandas, seaborn | aucun | 15 |
+| `oca_mini` | [`outils/oca_mini.py`](outils/oca_mini.py) | numpy, pandas | [Zones_Critiques](donnees/MecaPy-Zones_Critiques.xlsx) | 12 |
 
 Licence MIT.
 
