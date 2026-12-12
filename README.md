@@ -26,7 +26,7 @@ Aucun prérequis en programmation. Pour la suite, le livre Méca-IA (machine lea
 
 ## Parcours en une semaine
 
-Le livre propose de lire les vingt chapitres en sept journées, dans l'ordre, à raison de deux ou trois chapitres par jour. Les notebooks suivent le même parcours :
+Le livre propose de lire les vingt chapitres en sept journées, dans l'ordre, à raison de deux à quatre chapitres par jour. Les notebooks suivent le même parcours :
 
 | Journée | Chapitres | Au programme |
 |---|---|---|
@@ -34,9 +34,9 @@ Le livre propose de lire les vingt chapitres en sept journées, dans l'ordre, à
 | 2 | 4 à 6 | Tirages et Monte-Carlo, figures d'ingénieur, calcul sur tableaux (étude II : ressorts) |
 | 3 | 7 à 9 | Lecture et nettoyage, regroupements et jointures, mesures datées (étude III : tableau de bord) |
 | 4 | 10 à 12 | Calcul symbolique, systèmes linéaires et modes, équations et optimisation |
-| 5 | 13 à 15 | Intégration et équations différentielles, interpolation d'abaques, dispersion et statistique |
-| 6 | 16 et 17 | Filtrage et spectres (étude IV : deux masses), exploration des données |
-| 7 | 18 à 20 | Préparation des données, classement des zones, du script au premier modèle (étude V : suivi de production) |
+| 5 | 13 à 16 | Intégration et équations différentielles, interpolation d'abaques, dispersion et statistique, filtrage et spectres (étude IV : deux masses) |
+| 6 | 17 et 18 | Exploration des données, préparation des données |
+| 7 | 19 et 20 | Classement des zones et enveloppe, du script au premier modèle (étude V : suivi de production) |
 
 Un lecteur qui programme déjà peut survoler le chapitre 1. Les chapitres 17 à 20 préparent le livre Méca-IA : on les lit après les précédents. Les durées de chaque journée sont données dans la section « Parcours » de l'avant-propos du livre.
 

@@ -1090,9 +1090,9 @@
         "19.4"
       ],
       "resultats": {
-        "cellules": 11,
-        "lignes": 80,
-        "sha256": "1224ccc984068d77c4117128e71d535ea16adba6b51ef3e10e31625c75de9277"
+        "cellules": 12,
+        "lignes": 86,
+        "sha256": "09780c594fefbc03d036536039e3667cd69476404ac90fbe5891df2296426cc2"
       },
       "tolerance": {
         "relative": 1e-09,
@@ -1104,8 +1104,8 @@
         "pandas": "3.0.5",
         "python": "3.12.0"
       },
-      "sha256": "a15000adde391c7559cc9d7883d69be3e8a9548e3134151c7ac5c91eb27ca4fc",
-      "duree_s": 1.3,
+      "sha256": "1d092142c3dba7530a1001938966f75d4acaf4ed3b7506da872c7e5ec4ec1aab",
+      "duree_s": 1.4,
       "statut": "admis"
     },
     {
